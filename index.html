@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>미래엔 Lesson 3 - 에듀케레 영수학원</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=EB+Garamond:ital@0;1&family=Playfair+Display:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1a2744;--gold:#c8a84b;--navy2:#27406b;--bg:#f4f6fa;--line:#e2e6ee;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:#1f2733;line-height:1.7;}
+/* ===== SIDEBAR ===== */
+.sidebar{position:fixed;top:0;left:0;width:280px;height:100vh;background:var(--navy);color:#fff;overflow-y:auto;z-index:100;}
+.brand{padding:26px 22px 18px;border-bottom:1px solid rgba(255,255,255,.12);}
+.brand .logo{font-family:'Playfair Display',serif;font-size:13px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;}
+.brand .kr{font-size:22px;font-weight:900;margin-top:6px;}
+.brand .sub{font-size:12px;color:#aeb8cc;margin-top:8px;line-height:1.6;}
+.nav-title{padding:18px 22px 8px;font-size:12px;letter-spacing:1px;color:var(--gold);font-weight:700;}
+.plist{padding:0 14px 24px;}
+.pbtn{display:block;width:100%;text-align:left;background:transparent;border:none;color:#dfe5f0;font-family:inherit;font-size:14px;font-weight:500;padding:13px 16px;border-radius:10px;cursor:pointer;margin-bottom:4px;transition:.15s;line-height:1.45;}
+.pbtn:hover{background:rgba(255,255,255,.07);}
+.pbtn.active{background:var(--gold);color:var(--navy);font-weight:700;}
+.pbtn .pn{font-family:'Playfair Display',serif;font-weight:700;margin-right:8px;}
+.foot{padding:18px 22px 30px;font-size:11px;color:#8d99b3;border-top:1px solid rgba(255,255,255,.1);line-height:1.7;}
+/* ===== MAIN ===== */
+.main{margin-left:280px;min-height:100vh;}
+.tabbar{position:sticky;top:0;background:#fff;border-bottom:2px solid var(--line);display:flex;flex-wrap:wrap;padding:0 28px;z-index:50;box-shadow:0 2px 10px rgba(26,39,68,.05);}
+.tab{background:transparent;border:none;font-family:inherit;font-size:14px;font-weight:600;color:#6b7689;padding:16px 16px 13px;cursor:pointer;border-bottom:3px solid transparent;transition:.15s;}
+.tab:hover{color:var(--navy);}
+.tab.active{color:var(--navy);border-bottom-color:var(--gold);}
+.content{padding:34px 44px 80px;max-width:920px;}
+.passage-section{display:none;}
+.passage-section.show{display:block;}
+.tab-panel{display:none;animation:fade .25s ease;}
+.tab-panel.show{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+/* headings */
+.ptitle{font-family:'Playfair Display',serif;font-size:13px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;}
+.phead{font-size:25px;font-weight:900;color:var(--navy);margin:4px 0 22px;line-height:1.3;}
+.shead{font-size:17px;font-weight:800;color:var(--navy);margin:30px 0 14px;padding-left:13px;border-left:5px solid var(--gold);}
+/* full text box */
+.fulltext{background:#fff;border:1px solid var(--line);border-left:6px solid var(--navy);border-radius:8px;padding:26px 30px;font-family:'EB Garamond',serif;font-size:17px;line-height:2;color:#23303f;}
+.fulltext p{margin-bottom:12px;}
+.tline{display:flex;gap:14px;padding:7px 0;border-bottom:1px dashed var(--line);font-family:'EB Garamond',serif;}
+.tline .yr{font-weight:700;color:var(--gold);min-width:78px;}
+/* sentence analysis */
+.sent{margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid var(--line);}
+.snum{display:inline-block;width:25px;height:25px;line-height:25px;text-align:center;background:var(--navy);color:#fff;border-radius:50%;font-size:13px;font-weight:700;margin-bottom:8px;}
+.ebox{background:#fff;border:1px solid #d7dce6;border-left:5px solid var(--gold);border-radius:6px;padding:13px 17px;font-family:'EB Garamond',serif;font-size:17px;line-height:1.7;color:#1f2b3a;margin-bottom:10px;}
+.slash{font-size:14px;color:#3a4862;background:#eef2f8;border-radius:6px;padding:9px 14px;margin-bottom:6px;}
+.slash b{color:var(--navy);}
+.ktr{font-size:14px;color:#384559;margin-bottom:10px;padding-left:3px;}
+.gram{background:#fffaf0;border:1px solid #f0e2bd;border-radius:6px;padding:11px 15px;font-size:13.5px;line-height:1.85;}
+.gram .gi{color:#9a7b1f;font-weight:700;}
+.gram .ge{color:#2e75b6;}
+.gram .gp{color:#b5651d;}
+/* words */
+.word{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:9px;}
+.word .w{font-family:'EB Garamond',serif;font-size:18px;font-weight:700;color:var(--navy);min-width:140px;}
+.word .pos{font-size:12px;background:var(--navy);color:#fff;border-radius:4px;padding:1px 8px;}
+.word .mean{font-size:14px;color:#23303f;flex:1;}
+.word .deriv{font-size:12.5px;color:#7a869c;width:100%;padding-top:3px;border-top:1px dashed var(--line);margin-top:4px;}
+/* translation */
+.trbox{background:#fff;border:1px solid var(--line);border-radius:8px;padding:24px 28px;font-size:15.5px;line-height:2;color:#26313f;}
+/* theme */
+.tcard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 22px;margin-bottom:14px;}
+.tcard .lab{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1px;}
+.tcard .val{font-size:15.5px;color:#23303f;margin-top:5px;line-height:1.8;}
+.flow{display:flex;flex-direction:column;gap:8px;}
+.flow .step{background:#f3f6fb;border-left:4px solid var(--navy2);border-radius:6px;padding:11px 16px;font-size:14.5px;}
+.flow .step b{color:var(--navy);}
+/* background */
+.bgbox{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px 24px;font-size:14.5px;line-height:1.95;color:#28313f;}
+.bgbox h4{color:var(--navy);font-size:15px;margin:14px 0 6px;}
+.bgbox h4:first-child{margin-top:0;}
+/* quiz */
+.quiz-q{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin-bottom:20px;}
+.q-tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--navy2);border-radius:5px;padding:3px 11px;margin-bottom:10px;}
+.q-text{font-size:15px;font-weight:600;color:#1f2733;margin-bottom:14px;line-height:1.75;}
+.q-text .en{font-family:'EB Garamond',serif;font-size:16px;}
+.opt{border:1.5px solid #dde2ec;border-radius:8px;padding:11px 16px;margin-bottom:9px;font-size:14.5px;cursor:pointer;transition:.15s;color:#2b3543;}
+.opt:hover{border-color:var(--navy2);background:#f7f9fc;}
+.opt.correct{border-color:#2e9c5a;background:#e8f7ee;color:#1d7a40;font-weight:600;}
+.opt.wrong{border-color:#d9534f;background:#fdeceb;color:#b53a36;font-weight:600;}
+.opt .en{font-family:'EB Garamond',serif;}
+.explain{display:none;margin-top:12px;padding:12px 16px;background:#eef4fb;border-left:4px solid var(--navy2);border-radius:6px;font-size:13.5px;color:#2b4163;line-height:1.7;}
+.reset-btn{margin-top:12px;background:transparent;border:1px solid #c9d1de;color:#6b7689;font-family:inherit;font-size:13px;border-radius:7px;padding:6px 14px;cursor:pointer;}
+.reset-btn:hover{background:#f0f3f8;color:var(--navy);}
+/* written */
+.written-q{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:20px 24px;margin-bottom:20px;}
+.cond{font-size:13px;color:#9a7b1f;background:#fffaf0;border-radius:6px;padding:8px 13px;margin:10px 0;}
+.answer-box{width:100%;min-height:90px;border:1.5px solid #dde2ec;border-radius:8px;padding:12px 14px;font-family:inherit;font-size:14.5px;line-height:1.8;color:#23303f;resize:vertical;}
+.answer-box:focus{outline:none;border-color:var(--navy2);}
+.model-btn{margin-top:11px;background:var(--navy);color:#fff;border:none;font-family:inherit;font-size:13px;font-weight:600;border-radius:7px;padding:8px 16px;cursor:pointer;}
+.model-btn:hover{background:var(--navy2);}
+.model-answer{display:none;margin-top:12px;padding:13px 17px;background:#e8f7ee;border-left:4px solid #2e9c5a;border-radius:6px;font-size:14px;color:#1d6e3c;line-height:1.8;}
+.hint{font-size:13px;color:#8893a6;margin:6px 0 16px;}
+@media(max-width:760px){.sidebar{position:static;width:100%;height:auto;}.main{margin-left:0;}.content{padding:24px 18px 70px;}.tabbar{padding:0 12px;}.tab{padding:13px 10px 11px;font-size:13px;}}
+</style>
+<script>
+function selectPassage(n){
+  var secs=document.querySelectorAll('.passage-section');
+  for(var i=0;i<secs.length;i++){secs[i].classList.remove('show');}
+  document.getElementById('passage-'+n).classList.add('show');
+  var btns=document.querySelectorAll('.pbtn');
+  for(var j=0;j<btns.length;j++){btns[j].classList.remove('active');}
+  document.getElementById('pbtn-'+n).classList.add('active');
+  window.scrollTo(0,0);
+}
+function selectTab(n,t){
+  var sec=document.getElementById('passage-'+n);
+  var panels=sec.querySelectorAll('.tab-panel');
+  for(var i=0;i<panels.length;i++){panels[i].classList.remove('show');}
+  document.getElementById('panel-'+n+'-'+t).classList.add('show');
+  var tabs=sec.querySelectorAll('.tab');
+  for(var j=0;j<tabs.length;j++){tabs[j].classList.remove('active');}
+  document.getElementById('tab-'+n+'-'+t).classList.add('active');
+}
+function pick(qid,el){
+  var q=document.getElementById(qid);
+  if(q.getAttribute('data-done')==='1')return;
+  q.setAttribute('data-done','1');
+  if(el.getAttribute('data-correct')==='1'){el.classList.add('correct');}
+  else{
+    el.classList.add('wrong');
+    var opts=q.querySelectorAll('.opt');
+    for(var i=0;i<opts.length;i++){if(opts[i].getAttribute('data-correct')==='1'){opts[i].classList.add('correct');}}
+  }
+  var ex=document.getElementById(qid+'-ex');
+  if(ex){ex.style.display='block';}
+}
+function resetQ(qid){
+  var q=document.getElementById(qid);
+  q.removeAttribute('data-done');
+  var opts=q.querySelectorAll('.opt');
+  for(var i=0;i<opts.length;i++){opts[i].classList.remove('correct','wrong');}
+  var ex=document.getElementById(qid+'-ex');
+  if(ex){ex.style.display='none';}
+}
+function toggleModel(id){
+  var m=document.getElementById(id);
+  m.style.display=(m.style.display==='block')?'none':'block';
+}
+</script>
+</head>
+<body>
+<div class="sidebar">
+  <div class="brand">
+    <div class="logo">EDUCERE</div>
+    <div class="kr">에듀케레 영수학원</div>
+    <div class="sub">미래엔 Lesson 3<br>Can AI Think, Communicate,<br>and See the World Like Us?</div>
+  </div>
+  <div class="nav-title">지문 선택</div>
+  <div class="plist">
+    <button class="pbtn active" id="pbtn-1" onclick="selectPassage(1)"><span class="pn">01</span>AI의 역사 (도입 · AI Winter)</button>
+    <button class="pbtn" id="pbtn-2" onclick="selectPassage(2)"><span class="pn">02</span>Alan Turing · 기계는 생각하는가</button>
+    <button class="pbtn" id="pbtn-3" onclick="selectPassage(3)"><span class="pn">03</span>ELIZA · 최초의 챗봇</button>
+    <button class="pbtn" id="pbtn-4" onclick="selectPassage(4)"><span class="pn">04</span>신경망의 이미지 인식 (2011)</button>
+    <button class="pbtn" id="pbtn-5" onclick="selectPassage(5)"><span class="pn">05</span>생각하는 기계와의 공존 (결론)</button>
+  </div>
+  <div class="foot">경남 양산시 물금읍 바른학습관<br>Tel. 055-363-8010</div>
+</div>
+<div class="main">
+
+<!-- ===================== PASSAGE 1 ===================== -->
+<div class="passage-section show" id="passage-1">
+  <div class="tabbar">
+    <button class="tab active" id="tab-1-1" onclick="selectTab(1,1)">전문</button>
+    <button class="tab" id="tab-1-2" onclick="selectTab(1,2)">문장분석</button>
+    <button class="tab" id="tab-1-3" onclick="selectTab(1,3)">핵심단어·표현</button>
+    <button class="tab" id="tab-1-4" onclick="selectTab(1,4)">전문해석</button>
+    <button class="tab" id="tab-1-5" onclick="selectTab(1,5)">주제와 요지</button>
+    <button class="tab" id="tab-1-6" onclick="selectTab(1,6)">배경지식</button>
+    <button class="tab" id="tab-1-7" onclick="selectTab(1,7)">변형문제</button>
+  </div>
+  <div class="content">
+  <div class="ptitle">Lesson 3 · Passage 01</div>
+  <div class="phead">The History of AI &mdash; 도입과 'AI Winter'</div>
+
+  <!-- TAB 1 전문 -->
+  <div class="tab-panel show" id="panel-1-1">
+    <div class="fulltext">
+      <p>The pursuit of artificial intelligence (AI) has been ongoing since the 1950s. Despite some obstacles and challenges along the way, significant progress has been made in AI technology. Scientists have been able to develop machines that can think, communicate, and see the world, although not with the same level of precision as humans. These machines have evolved and improved over time. In exploring the history of AI, there are some key moments which deserve our attention.</p>
+      <p>Millions of dollars had been invested in the AI industry, but with little progress to show for the investment. People were increasingly critical of the field, and as a result, funding was significantly reduced. This led to a period known as the &ldquo;AI winter.&rdquo;</p>
+    </div>
+  </div>
+
+  <!-- TAB 2 문장분석 -->
+  <div class="tab-panel" id="panel-1-2">
+    <div class="sent">
+      <span class="snum">1</span>
+      <div class="ebox">The pursuit of artificial intelligence (AI) has been ongoing since the 1950s.</div>
+      <div class="slash">The pursuit of artificial intelligence (AI) / has been ongoing / <b>since</b> the 1950s.</div>
+      <div class="ktr">인공지능(AI)에 대한 추구는 / 계속되어 왔다 / 1950년대 이후로.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 현재완료(계속)</span> <span class="ge">&#9654; has been ongoing</span> <span class="gp">&#9733; since+과거시점과 호응, '~이래로 계속'</span><br>
+        <span class="gi">&#9670; 추상명사 of</span> <span class="ge">&#9654; the pursuit of AI</span> <span class="gp">&#9733; 'A에 대한 추구'로 해석</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">2</span>
+      <div class="ebox">Despite some obstacles and challenges along the way, significant progress has been made in AI technology.</div>
+      <div class="slash"><b>Despite</b> some obstacles and challenges along the way, / significant progress has been made / in AI technology.</div>
+      <div class="ktr">그 과정에서의 몇몇 장애물과 어려움에도 불구하고, / 상당한 진전이 이루어져 왔다 / AI 기술에서.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 전치사 Despite</span> <span class="ge">&#9654; Despite some obstacles</span> <span class="gp">&#9733; 뒤에 명사(구), 접속사 Although와 구별 출제</span><br>
+        <span class="gi">&#9670; 수동태 현재완료</span> <span class="ge">&#9654; progress has been made</span> <span class="gp">&#9733; 행위자 생략, '진전이 이루어지다'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">3</span>
+      <div class="ebox">Scientists have been able to develop machines that can think, communicate, and see the world, although not with the same level of precision as humans.</div>
+      <div class="slash">Scientists have been able to develop machines / <b>that</b> can think, communicate, and see the world, / <b>although</b> not with the same level of precision as humans.</div>
+      <div class="ktr">과학자들은 기계를 개발할 수 있었다 / 생각하고, 의사소통하고, 세상을 볼 수 있는 / 비록 인간과 같은 수준의 정밀함으로는 아니지만.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 주격 관계대명사 that</span> <span class="ge">&#9654; machines that can think</span> <span class="gp">&#9733; 선행사 machines 수식</span><br>
+        <span class="gi">&#9670; 병렬구조</span> <span class="ge">&#9654; think, communicate, and see</span> <span class="gp">&#9733; 조동사 can을 셋이 공유</span><br>
+        <span class="gi">&#9670; 양보 부사구(생략)</span> <span class="ge">&#9654; although not (with) ...</span> <span class="gp">&#9733; although (it is) not 의 축약</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">4</span>
+      <div class="ebox">These machines have evolved and improved over time.</div>
+      <div class="slash">These machines / have evolved and improved / over time.</div>
+      <div class="ktr">이러한 기계들은 / 진화하고 발전해 왔다 / 시간이 지나면서.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 현재완료+병렬</span> <span class="ge">&#9654; have evolved and improved</span> <span class="gp">&#9733; 자동사 evolve/improve, '발전해 오다'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">5</span>
+      <div class="ebox">In exploring the history of AI, there are some key moments which deserve our attention.</div>
+      <div class="slash"><b>In</b> exploring the history of AI, / there are some key moments / <b>which</b> deserve our attention.</div>
+      <div class="ktr">AI의 역사를 탐구할 때, / 몇몇 중요한 순간들이 있다 / 우리의 주목을 받을 만한.</div>
+      <div class="gram">
+        <span class="gi">&#9670; In+동명사</span> <span class="ge">&#9654; In exploring</span> <span class="gp">&#9733; '~할 때, ~함에 있어'</span><br>
+        <span class="gi">&#9670; 주격 관계대명사 which</span> <span class="ge">&#9654; moments which deserve</span> <span class="gp">&#9733; deserve+명사 '~할 만하다'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">6</span>
+      <div class="ebox">Millions of dollars had been invested in the AI industry, but with little progress to show for the investment.</div>
+      <div class="slash">Millions of dollars <b>had been invested</b> / in the AI industry, / but with <b>little</b> progress / to show for the investment.</div>
+      <div class="ktr">수백만 달러가 투자되었었다 / AI 산업에 / 그러나 거의 진전 없이 / 그 투자에 대해 보여줄.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 과거완료 수동태</span> <span class="ge">&#9654; had been invested</span> <span class="gp">&#9733; 과거 어느 시점보다 더 이전</span><br>
+        <span class="gi">&#9670; little (양)</span> <span class="ge">&#9654; little progress</span> <span class="gp">&#9733; 불가산명사 수식 '거의 없는', few와 구별</span><br>
+        <span class="gi">&#9670; to부정사 형용사적 용법</span> <span class="ge">&#9654; progress to show</span> <span class="gp">&#9733; 앞 명사 수식</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">7</span>
+      <div class="ebox">People were increasingly critical of the field, and as a result, funding was significantly reduced.</div>
+      <div class="slash">People were increasingly <b>critical of</b> the field, / and <b>as a result</b>, / funding was significantly reduced.</div>
+      <div class="ktr">사람들은 그 분야에 점점 더 비판적이었다 / 그리고 그 결과 / 자금 지원이 상당히 줄어들었다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; be critical of</span> <span class="ge">&#9654; critical of the field</span> <span class="gp">&#9733; '~에 비판적인', 형용사+전치사</span><br>
+        <span class="gi">&#9670; 인과 연결어</span> <span class="ge">&#9654; as a result</span> <span class="gp">&#9733; '그 결과', 결과 도입</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">8</span>
+      <div class="ebox">This led to a period known as the &ldquo;AI winter.&rdquo;</div>
+      <div class="slash">This <b>led to</b> a period / <b>known as</b> the &ldquo;AI winter.&rdquo;</div>
+      <div class="ktr">이것은 한 시기로 이어졌다 / 'AI 겨울'이라고 알려진.</div>
+      <div class="gram">
+        <span class="gi">&#9670; lead to</span> <span class="ge">&#9654; led to a period</span> <span class="gp">&#9733; '~로 이어지다/초래하다'</span><br>
+        <span class="gi">&#9670; 과거분사 후치수식</span> <span class="ge">&#9654; a period known as</span> <span class="gp">&#9733; (which was) known as 생략</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 핵심단어 -->
+  <div class="tab-panel" id="panel-1-3">
+    <div class="word"><span class="w">pursuit</span><span class="pos">n.</span><span class="mean">추구, 탐구</span><span class="deriv">pursue (v.) 추구하다</span></div>
+    <div class="word"><span class="w">ongoing</span><span class="pos">adj.</span><span class="mean">계속 진행 중인</span><span class="deriv">go on (v.) 계속되다</span></div>
+    <div class="word"><span class="w">obstacle</span><span class="pos">n.</span><span class="mean">장애물</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">challenge</span><span class="pos">n.</span><span class="mean">어려움, 도전</span><span class="deriv">challenging (adj.) 도전적인</span></div>
+    <div class="word"><span class="w">significant</span><span class="pos">adj.</span><span class="mean">상당한, 중요한</span><span class="deriv">significance (n.), significantly (adv.)</span></div>
+    <div class="word"><span class="w">progress</span><span class="pos">n.</span><span class="mean">진전, 발전</span><span class="deriv">progressive (adj.) 진보적인</span></div>
+    <div class="word"><span class="w">precision</span><span class="pos">n.</span><span class="mean">정밀함, 정확성</span><span class="deriv">precise (adj.), precisely (adv.)</span></div>
+    <div class="word"><span class="w">evolve</span><span class="pos">v.</span><span class="mean">진화하다, 발전하다</span><span class="deriv">evolution (n.) 진화</span></div>
+    <div class="word"><span class="w">deserve</span><span class="pos">v.</span><span class="mean">~을 받을 만하다</span><span class="deriv">deserving (adj.) 받을 만한</span></div>
+    <div class="word"><span class="w">invest</span><span class="pos">v.</span><span class="mean">투자하다</span><span class="deriv">investment (n.) 투자</span></div>
+    <div class="word"><span class="w">funding</span><span class="pos">n.</span><span class="mean">자금 지원</span><span class="deriv">fund (v./n.) 자금을 대다</span></div>
+    <div class="word"><span class="w">reduce</span><span class="pos">v.</span><span class="mean">줄이다, 감소시키다</span><span class="deriv">reduction (n.) 감소</span></div>
+    <div class="word"><span class="w">deserve our attention</span><span class="pos">표현</span><span class="mean">우리의 주목을 받을 만하다</span><span class="deriv">&mdash;</span></div>
+  </div>
+
+  <!-- TAB 4 전문해석 -->
+  <div class="tab-panel" id="panel-1-4">
+    <div class="trbox">
+      인공지능(AI)에 대한 추구는 1950년대 이후로 계속되어 왔다. 그 과정에서 몇몇 장애물과 어려움이 있었지만, AI 기술에는 상당한 진전이 이루어졌다. 과학자들은 비록 인간과 같은 수준의 정밀함은 아니더라도 생각하고, 소통하고, 세상을 볼 수 있는 기계를 개발할 수 있었다. 이러한 기계들은 시간이 지나면서 진화하고 발전해 왔다. AI의 역사를 살펴볼 때, 우리가 주목할 만한 몇몇 중요한 순간들이 있다.
+      <br><br>
+      한편, 수백만 달러가 AI 산업에 투자되었지만 그 투자에 비해 보여줄 진전은 거의 없었다. 사람들은 이 분야에 점점 비판적이 되었고, 그 결과 자금 지원이 크게 줄어들었다. 이것은 'AI 겨울'이라고 불리는 시기로 이어졌다.
+    </div>
+  </div>
+
+  <!-- TAB 5 주제와 요지 -->
+  <div class="tab-panel" id="panel-1-5">
+    <div class="tcard"><div class="lab">주제 (TOPIC)</div><div class="val">1950년대 이후 이어져 온 AI 기술의 발전 과정과 주목할 만한 역사적 순간들</div></div>
+    <div class="tcard"><div class="lab">요지 (MAIN IDEA)</div><div class="val">AI는 여러 장애물에도 불구하고 꾸준히 발전해 왔다. 그 역사에는 주목할 만한 핵심 순간들이 존재하며, 'AI 겨울'처럼 침체의 시기도 있었다.</div></div>
+    <div class="shead">구조 흐름</div>
+    <div class="flow">
+      <div class="step"><b>도입</b> &middot; 1950년대 이후 AI 추구가 계속됨</div>
+      <div class="step"><b>전개</b> &middot; 장애물에도 불구하고 생각·소통·인식하는 기계로 발전</div>
+      <div class="step"><b>반전</b> &middot; 투자 대비 성과 부족으로 비판 증가 → 'AI 겨울'</div>
+      <div class="step"><b>연결</b> &middot; 역사 속 주목할 핵심 순간들로 이어짐</div>
+    </div>
+  </div>
+
+  <!-- TAB 6 배경지식 -->
+  <div class="tab-panel" id="panel-1-6">
+    <div class="bgbox">
+      <h4>AI 겨울(AI Winter)이란?</h4>
+      AI에 대한 기대가 과도하게 부풀었다가 실제 성과가 따라오지 못하면서 투자와 연구가 급격히 위축된 시기를 말한다. 대표적으로 1974~1980년과 1980년대 후반에 나타났다. 본문의 '1974-1980 AI winter'가 이 시기에 해당한다.
+      <h4>AI 발전 연표 (본문 제시)</h4>
+      <div class="tline"><span class="yr">1942</span>Isaac Asimov &mdash; 로봇 3원칙 제시</div>
+      <div class="tline"><span class="yr">1950</span>Alan Turing &mdash; 튜링 테스트 도입</div>
+      <div class="tline"><span class="yr">1956</span>'artificial intelligence' 용어 처음 사용</div>
+      <div class="tline"><span class="yr">1964-67</span>최초의 챗봇 ELIZA 개발</div>
+      <div class="tline"><span class="yr">1974-80</span>AI 겨울</div>
+      <div class="tline"><span class="yr">1997</span>Deep Blue, 체스 세계 챔피언에게 승리</div>
+      <div class="tline"><span class="yr">2002</span>최초의 가정용 로봇 상용화</div>
+      <div class="tline"><span class="yr">2011</span>신경망이 고양이 이미지를 인식</div>
+      <div class="tline"><span class="yr">2016</span>AlphaGo, 바둑 챔피언에게 승리</div>
+      <h4>아시모프 로봇 3원칙 (1942)</h4>
+      1원칙: 로봇은 인간에게 해를 끼치거나, 행동하지 않음으로써 인간이 해를 입게 두어서는 안 된다.<br>
+      2원칙: 로봇은 1원칙에 어긋나지 않는 한 인간의 명령에 복종해야 한다.<br>
+      3원칙: 로봇은 1·2원칙에 어긋나지 않는 한 자신의 존재를 보호해야 한다.<br>
+      &rarr; SF 소설 속 개념이지만, 오늘날 AI 윤리 논의의 출발점으로 자주 인용된다.
+    </div>
+  </div>
+
+  <!-- TAB 7 변형문제 -->
+  <div class="tab-panel" id="panel-1-7">
+    <p class="hint">선택지를 클릭하면 정답·오답이 표시되고 해설이 나타납니다. ↺ 버튼으로 다시 풀 수 있습니다.</p>
+
+    <div class="quiz-q" id="p1q1">
+      <span class="q-tag">1. 주제 추론</span>
+      <div class="q-text">윗글의 주제로 가장 적절한 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q1',this)">① AI 기술이 인간을 완전히 대체한 과정</div>
+      <div class="opt" data-correct="1" onclick="pick('p1q1',this)">② 1950년대 이후 AI의 발전 과정과 주목할 역사적 순간들</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q1',this)">③ 로봇 공학이 거둔 상업적 성공 사례</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q1',this)">④ 인간과 기계의 정밀도를 측정하는 방법</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q1',this)">⑤ AI 겨울이 발생한 정치적 배경</div>
+      <div class="explain" id="p1q1-ex">▶ 글은 1950년대 이후의 AI 발전과 주목할 핵심 순간들을 소개하는 도입부이다. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p1q1')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p1q2">
+      <span class="q-tag">2. 빈칸 추론</span>
+      <div class="q-text"><span class="en">Despite some obstacles and challenges along the way, significant ______ has been made in AI technology.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p1q2',this)">① <span class="en">regression</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p1q2',this)">② <span class="en">progress</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p1q2',this)">③ <span class="en">silence</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p1q2',this)">④ <span class="en">failure</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p1q2',this)">⑤ <span class="en">delay</span></div>
+      <div class="explain" id="p1q2-ex">▶ 장애물에도 '불구하고' 이루어진 것이므로 긍정적 의미인 progress(진전)가 적절. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p1q2')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p1q3">
+      <span class="q-tag">3. 어법 오류</span>
+      <div class="q-text">밑줄 친 부분 중 어법상 <b>틀린</b> 것은?<br><span class="en">Scientists have been able to ①develop machines ②that can think, communicate, and ③<u>seeing</u> the world, although ④not with the same precision ⑤as humans.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p1q3',this)">① <span class="en">develop</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p1q3',this)">② <span class="en">that</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p1q3',this)">③ <span class="en">seeing</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p1q3',this)">④ <span class="en">not</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p1q3',this)">⑤ <span class="en">as</span></div>
+      <div class="explain" id="p1q3-ex">▶ can 뒤 think·communicate와 병렬이므로 동사원형 see가 되어야 한다. seeing → see. 정답 ③</div>
+      <button class="reset-btn" onclick="resetQ('p1q3')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p1q4">
+      <span class="q-tag">4. 내용 불일치</span>
+      <div class="q-text">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q4',this)">① AI에 대한 추구는 1950년대부터 계속되었다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q4',this)">② AI 기술에는 상당한 진전이 있었다.</div>
+      <div class="opt" data-correct="1" onclick="pick('p1q4',this)">③ 기계는 인간과 동일한 정밀도로 세상을 본다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q4',this)">④ 기계는 시간이 지나며 진화하고 발전했다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q4',this)">⑤ AI 겨울 시기에 자금 지원이 줄어들었다.</div>
+      <div class="explain" id="p1q4-ex">▶ 본문은 '인간과 같은 수준의 정밀함은 아니다(not with the same level of precision)'라고 했다. 정답 ③</div>
+      <button class="reset-btn" onclick="resetQ('p1q4')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p1q5">
+      <span class="q-tag">5. 글의 순서</span>
+      <div class="q-text">주어진 글 다음에 이어질 순서로 가장 적절한 것은?<br><span class="en">In exploring the history of AI, there are some key moments which deserve our attention.</span><br>
+      (A) <span class="en">People were increasingly critical of the field, and funding was significantly reduced.</span><br>
+      (B) <span class="en">Millions of dollars had been invested in the AI industry, but with little progress to show.</span><br>
+      (C) <span class="en">This led to a period known as the &ldquo;AI winter.&rdquo;</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p1q5',this)">① (A) - (B) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q5',this)">② (A) - (C) - (B)</div>
+      <div class="opt" data-correct="1" onclick="pick('p1q5',this)">③ (B) - (A) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q5',this)">④ (B) - (C) - (A)</div>
+      <div class="opt" data-correct="0" onclick="pick('p1q5',this)">⑤ (C) - (A) - (B)</div>
+      <div class="explain" id="p1q5-ex">▶ 투자(B) → 비판과 자금 삭감(A) → 그 결과 'AI 겨울'(C). 정답 ③ (B)-(A)-(C)</div>
+      <button class="reset-btn" onclick="resetQ('p1q5')">↺ 다시풀기</button>
+    </div>
+
+    <div class="shead">서술형</div>
+    <div class="written-q">
+      <div class="q-text">[서술형 1] 빈칸 요약 &mdash; 다음 요약문의 빈칸을 본문에서 찾아 쓰시오.</div>
+      <div class="cond">조건: 본문에 쓰인 단어를 그대로 활용할 것.</div>
+      <p class="q-text" style="font-weight:500"><span class="en">Although AI faced some ______(1)______ and challenges, significant ______(2)______ has been made since the 1950s.</span></p>
+      <textarea class="answer-box" placeholder="(1) =          /  (2) =          여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p1w1')">모범답안 보기</button>
+      <div class="model-answer" id="p1w1">▶ (1) obstacles &nbsp;/&nbsp; (2) progress</div>
+    </div>
+    <div class="written-q">
+      <div class="q-text">[서술형 2] 본문에서 'AI 겨울(AI winter)'이 발생하게 된 원인을 우리말 한 문장으로 쓰시오.</div>
+      <div class="cond">조건: '투자', '진전', '자금'이라는 표현을 모두 포함할 것.</div>
+      <textarea class="answer-box" placeholder="여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p1w2')">모범답안 보기</button>
+      <div class="model-answer" id="p1w2">▶ AI 산업에 막대한 투자가 이루어졌으나 그에 비해 진전이 거의 없어 사람들이 비판적이 되었고, 그 결과 자금 지원이 크게 줄었기 때문이다.</div>
+    </div>
+  </div>
+
+  </div><!-- /content -->
+</div><!-- /passage-1 -->
+
+<!-- ===================== PASSAGE 2 ===================== -->
+<div class="passage-section" id="passage-2">
+  <div class="tabbar">
+    <button class="tab active" id="tab-2-1" onclick="selectTab(2,1)">전문</button>
+    <button class="tab" id="tab-2-2" onclick="selectTab(2,2)">문장분석</button>
+    <button class="tab" id="tab-2-3" onclick="selectTab(2,3)">핵심단어·표현</button>
+    <button class="tab" id="tab-2-4" onclick="selectTab(2,4)">전문해석</button>
+    <button class="tab" id="tab-2-5" onclick="selectTab(2,5)">주제와 요지</button>
+    <button class="tab" id="tab-2-6" onclick="selectTab(2,6)">배경지식</button>
+    <button class="tab" id="tab-2-7" onclick="selectTab(2,7)">변형문제</button>
+  </div>
+  <div class="content">
+  <div class="ptitle">Lesson 3 · Passage 02</div>
+  <div class="phead">Alan Turing &mdash; &ldquo;Can Machines Think?&rdquo;</div>
+
+  <!-- TAB 1 -->
+  <div class="tab-panel show" id="panel-2-1">
+    <div class="fulltext">
+      <p>Often considered the father of modern computer science, Alan Turing was famous for developing the idea of computer memory and making the first design of an electronic stored program. In 1950, in his research paper titled &ldquo;Computing Machinery and Intelligence,&rdquo; he posed a thought-provoking question: Can machines think? This research paper was the first to provide a framework for thinking about machine intelligence. Turing wanted to see if a machine could be as intelligent as humans and asked himself, &ldquo;If a machine could imitate human behavior, why wouldn&rsquo;t it be able to think like a human?&rdquo;</p>
+      <p>This question led Turing to design the &ldquo;imitation game,&rdquo; which also became known as the &ldquo;Turing test.&rdquo; The game itself was simple: A human participant would exchange a series of typed interactions with two respondents, a computer and a human being. After a set period of time, the participant would be asked to state which answers came from the computer and which came from the human being. If the participant failed to distinguish one from the other, the computer had passed the Turing test. It might be then inferred that the computer had the ability to think like a human.</p>
+      <p>Turing predicted that this pattern would eventually happen so consistently that machines would be considered intelligent. In the early days of computer science, he already imagined a world in which people could build machines that could &ldquo;think.&rdquo;</p>
+    </div>
+  </div>
+
+  <!-- TAB 2 문장분석 -->
+  <div class="tab-panel" id="panel-2-2">
+    <div class="sent">
+      <span class="snum">1</span>
+      <div class="ebox">Often considered the father of modern computer science, Alan Turing was famous for developing the idea of computer memory and making the first design of an electronic stored program.</div>
+      <div class="slash"><b>Often considered</b> the father of modern computer science, / Alan Turing was <b>famous for</b> developing the idea of computer memory / and making the first design of an electronic stored program.</div>
+      <div class="ktr">현대 컴퓨터 과학의 아버지로 흔히 여겨지는, / 앨런 튜링은 컴퓨터 메모리 개념을 개발한 것으로 유명했다 / 그리고 전자식 저장 프로그램의 첫 설계를 만든 것으로.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 분사구문(수동)</span> <span class="ge">&#9654; (Being) Often considered</span> <span class="gp">&#9733; '~로 여겨지는'</span><br>
+        <span class="gi">&#9670; be famous for+동명사</span> <span class="ge">&#9654; famous for developing / making</span> <span class="gp">&#9733; for의 목적어 동명사 병렬</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">2</span>
+      <div class="ebox">In 1950, in his research paper titled &ldquo;Computing Machinery and Intelligence,&rdquo; he posed a thought-provoking question: Can machines think?</div>
+      <div class="slash">In 1950, / in his research paper <b>titled</b> &ldquo;Computing Machinery and Intelligence,&rdquo; / he posed a thought-provoking question: / Can machines think?</div>
+      <div class="ktr">1950년에, / 'Computing Machinery and Intelligence'라는 제목의 그의 연구 논문에서, / 그는 생각을 자극하는 질문을 던졌다: / 기계는 생각할 수 있는가?</div>
+      <div class="gram">
+        <span class="gi">&#9670; 과거분사 후치수식</span> <span class="ge">&#9654; paper titled ...</span> <span class="gp">&#9733; '~라는 제목의'</span><br>
+        <span class="gi">&#9670; 분사형 형용사</span> <span class="ge">&#9654; thought-provoking</span> <span class="gp">&#9733; '생각을 자극하는'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">3</span>
+      <div class="ebox">This research paper was the first to provide a framework for thinking about machine intelligence.</div>
+      <div class="slash">This research paper was <b>the first to provide</b> a framework / for thinking about machine intelligence.</div>
+      <div class="ktr">이 연구 논문은 틀을 제공한 최초의 것이었다 / 기계 지능에 대해 생각하기 위한.</div>
+      <div class="gram">
+        <span class="gi">&#9670; the first to+동사원형</span> <span class="ge">&#9654; the first to provide</span> <span class="gp">&#9733; '~한 최초의'</span><br>
+        <span class="gi">&#9670; 전치사+동명사</span> <span class="ge">&#9654; for thinking about</span> <span class="gp">&#9733; framework 수식</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">4</span>
+      <div class="ebox">Turing wanted to see if a machine could be as intelligent as humans and asked himself, &ldquo;If a machine could imitate human behavior, why wouldn&rsquo;t it be able to think like a human?&rdquo;</div>
+      <div class="slash">Turing wanted to see <b>if</b> a machine could be <b>as intelligent as</b> humans / and asked himself, / &ldquo;If a machine could imitate human behavior, / why wouldn&rsquo;t it be able to think like a human?&rdquo;</div>
+      <div class="ktr">튜링은 기계가 인간만큼 지능적일 수 있는지 알고 싶었다 / 그리고 스스로에게 물었다 / "만약 기계가 인간의 행동을 모방할 수 있다면, / 왜 인간처럼 생각하지 못하겠는가?"</div>
+      <div class="gram">
+        <span class="gi">&#9670; 명사절 접속사 if</span> <span class="ge">&#9654; see if ~</span> <span class="gp">&#9733; '~인지 (아닌지)'</span><br>
+        <span class="gi">&#9670; 원급 비교</span> <span class="ge">&#9654; as intelligent as</span> <span class="gp">&#9733; '~만큼 …한'</span><br>
+        <span class="gi">&#9670; 가정법 과거</span> <span class="ge">&#9654; If ... could imitate, why wouldn&rsquo;t it</span> <span class="gp">&#9733; 현재 사실의 반대 가정</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">5</span>
+      <div class="ebox">This question led Turing to design the &ldquo;imitation game,&rdquo; which also became known as the &ldquo;Turing test.&rdquo;</div>
+      <div class="slash">This question <b>led</b> Turing <b>to design</b> the &ldquo;imitation game,&rdquo; / <b>which</b> also became known as the &ldquo;Turing test.&rdquo;</div>
+      <div class="ktr">이 질문은 튜링이 '모방 게임'을 설계하도록 이끌었다 / 그것은 또한 '튜링 테스트'로 알려지게 되었다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; lead+O+to부정사</span> <span class="ge">&#9654; led Turing to design</span> <span class="gp">&#9733; '~가 …하도록 이끌다'</span><br>
+        <span class="gi">&#9670; 계속적 관계대명사</span> <span class="ge">&#9654; , which became</span> <span class="gp">&#9733; 앞 명사를 부연 설명</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">6</span>
+      <div class="ebox">The game itself was simple: A human participant would exchange a series of typed interactions with two respondents, a computer and a human being.</div>
+      <div class="slash">The game <b>itself</b> was simple: / A human participant <b>would</b> exchange a series of typed interactions / with two respondents, / a computer and a human being.</div>
+      <div class="ktr">그 게임 자체는 간단했다: / 한 명의 인간 참가자가 일련의 타자로 친 상호작용을 주고받곤 했다 / 두 응답자와 / 즉 컴퓨터와 인간.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 재귀대명사 강조</span> <span class="ge">&#9654; the game itself</span> <span class="gp">&#9733; '게임 자체', 강조 용법</span><br>
+        <span class="gi">&#9670; 동격</span> <span class="ge">&#9654; respondents, a computer and a human</span> <span class="gp">&#9733; 콤마로 부연</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">7</span>
+      <div class="ebox">After a set period of time, the participant would be asked to state which answers came from the computer and which came from the human being.</div>
+      <div class="slash">After a set period of time, / the participant would <b>be asked to state</b> / <b>which</b> answers came from the computer / and which came from the human being.</div>
+      <div class="ktr">정해진 시간이 지난 후, / 참가자는 말하도록 요청받곤 했다 / 어떤 답이 컴퓨터에서 나왔는지 / 그리고 어떤 답이 인간에게서 나왔는지.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 수동태+to부정사</span> <span class="ge">&#9654; be asked to state</span> <span class="gp">&#9733; ask O to do의 수동형</span><br>
+        <span class="gi">&#9670; 의문형용사 which</span> <span class="ge">&#9654; which answers ...</span> <span class="gp">&#9733; state의 목적어 명사절</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">8</span>
+      <div class="ebox">If the participant failed to distinguish one from the other, the computer had passed the Turing test.</div>
+      <div class="slash"><b>If</b> the participant <b>failed to distinguish</b> one from the other, / the computer had passed the Turing test.</div>
+      <div class="ktr">만약 참가자가 둘을 구별하지 못하면, / 그 컴퓨터는 튜링 테스트를 통과한 것이었다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; fail to+동사원형</span> <span class="ge">&#9654; failed to distinguish</span> <span class="gp">&#9733; '~하지 못하다'</span><br>
+        <span class="gi">&#9670; distinguish A from B</span> <span class="ge">&#9654; one from the other</span> <span class="gp">&#9733; 'A를 B와 구별하다'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">9</span>
+      <div class="ebox">It might be then inferred that the computer had the ability to think like a human.</div>
+      <div class="slash"><b>It</b> might be then inferred / <b>that</b> the computer had the ability to think like a human.</div>
+      <div class="ktr">그러면 추론될 수 있었다 / 그 컴퓨터가 인간처럼 생각하는 능력을 가졌다고.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 가주어 It ~ that</span> <span class="ge">&#9654; It ... inferred that ...</span> <span class="gp">&#9733; that절이 진주어</span><br>
+        <span class="gi">&#9670; the ability to+동사원형</span> <span class="ge">&#9654; the ability to think</span> <span class="gp">&#9733; '~할 능력'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">10</span>
+      <div class="ebox">Turing predicted that this pattern would eventually happen so consistently that machines would be considered intelligent.</div>
+      <div class="slash">Turing predicted that this pattern would eventually happen / <b>so</b> consistently <b>that</b> machines would be considered intelligent.</div>
+      <div class="ktr">튜링은 이 양상이 결국 일어날 것이라고 예측했다 / 너무나 일관되게 일어나서 기계가 지능적이라고 여겨질 정도로.</div>
+      <div class="gram">
+        <span class="gi">&#9670; so ~ that 구문</span> <span class="ge">&#9654; so consistently that</span> <span class="gp">&#9733; '너무 …해서 ~하다'</span><br>
+        <span class="gi">&#9670; 수동태</span> <span class="ge">&#9654; be considered intelligent</span> <span class="gp">&#9733; '지능적이라고 여겨지다'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">11</span>
+      <div class="ebox">In the early days of computer science, he already imagined a world in which people could build machines that could &ldquo;think.&rdquo;</div>
+      <div class="slash">In the early days of computer science, / he already imagined a world / <b>in which</b> people could build machines / <b>that</b> could &ldquo;think.&rdquo;</div>
+      <div class="ktr">컴퓨터 과학의 초창기에, / 그는 이미 한 세상을 상상했다 / 사람들이 기계를 만들 수 있는 / '생각'할 수 있는.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 전치사+관계대명사</span> <span class="ge">&#9654; a world in which</span> <span class="gp">&#9733; = where, 선행사 a world</span><br>
+        <span class="gi">&#9670; 주격 관계대명사 that</span> <span class="ge">&#9654; machines that could think</span> <span class="gp">&#9733; 선행사 machines</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-panel" id="panel-2-3">
+    <div class="word"><span class="w">consider</span><span class="pos">v.</span><span class="mean">~로 여기다, 간주하다</span><span class="deriv">consideration (n.) 고려</span></div>
+    <div class="word"><span class="w">famous for</span><span class="pos">표현</span><span class="mean">~로 유명한</span><span class="deriv">fame (n.) 명성</span></div>
+    <div class="word"><span class="w">pose (a question)</span><span class="pos">v.</span><span class="mean">(질문을) 던지다, 제기하다</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">thought-provoking</span><span class="pos">adj.</span><span class="mean">생각을 자극하는</span><span class="deriv">provoke (v.) 자극하다</span></div>
+    <div class="word"><span class="w">framework</span><span class="pos">n.</span><span class="mean">틀, 체계</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">intelligent</span><span class="pos">adj.</span><span class="mean">지능적인, 똑똑한</span><span class="deriv">intelligence (n.) 지능</span></div>
+    <div class="word"><span class="w">imitate</span><span class="pos">v.</span><span class="mean">모방하다, 흉내 내다</span><span class="deriv">imitation (n.) 모방</span></div>
+    <div class="word"><span class="w">behavior</span><span class="pos">n.</span><span class="mean">행동, 행위</span><span class="deriv">behave (v.) 행동하다</span></div>
+    <div class="word"><span class="w">participant</span><span class="pos">n.</span><span class="mean">참가자</span><span class="deriv">participate (v.) 참가하다</span></div>
+    <div class="word"><span class="w">respondent</span><span class="pos">n.</span><span class="mean">응답자</span><span class="deriv">respond (v.), response (n.)</span></div>
+    <div class="word"><span class="w">distinguish</span><span class="pos">v.</span><span class="mean">구별하다</span><span class="deriv">distinction (n.) 구별</span></div>
+    <div class="word"><span class="w">infer</span><span class="pos">v.</span><span class="mean">추론하다</span><span class="deriv">inference (n.) 추론</span></div>
+    <div class="word"><span class="w">predict</span><span class="pos">v.</span><span class="mean">예측하다</span><span class="deriv">prediction (n.) 예측</span></div>
+    <div class="word"><span class="w">consistently</span><span class="pos">adv.</span><span class="mean">일관되게, 지속적으로</span><span class="deriv">consistent (adj.) 일관된</span></div>
+  </div>
+
+  <!-- TAB 4 -->
+  <div class="tab-panel" id="panel-2-4">
+    <div class="trbox">
+      현대 컴퓨터 과학의 아버지로 흔히 여겨지는 앨런 튜링은 컴퓨터 메모리 개념을 개발하고 전자식 저장 프로그램의 첫 설계를 만든 것으로 유명했다. 1950년, 'Computing Machinery and Intelligence'라는 제목의 논문에서 그는 생각을 자극하는 질문을 던졌다. "기계는 생각할 수 있는가?" 이 논문은 기계 지능에 대해 사고하기 위한 틀을 제공한 최초의 것이었다. 튜링은 기계가 인간만큼 지능적일 수 있는지 알고 싶어 스스로에게 물었다. "기계가 인간의 행동을 모방할 수 있다면, 왜 인간처럼 생각하지 못하겠는가?"
+      <br><br>
+      이 질문은 튜링이 '모방 게임'을 설계하도록 이끌었고, 그것은 '튜링 테스트'로도 알려지게 되었다. 게임 자체는 간단했다. 한 명의 인간 참가자가 컴퓨터와 인간이라는 두 응답자와 타자로 친 상호작용을 주고받는다. 정해진 시간이 지난 뒤, 참가자는 어떤 답이 컴퓨터에서, 어떤 답이 인간에게서 나왔는지 말하도록 요청받는다. 만약 참가자가 둘을 구별하지 못하면 그 컴퓨터는 튜링 테스트를 통과한 것이며, 그러면 그 컴퓨터가 인간처럼 생각하는 능력이 있다고 추론할 수 있었다.
+      <br><br>
+      튜링은 이 양상이 결국 매우 일관되게 일어나 기계가 지능적이라고 여겨질 것이라고 예측했다. 컴퓨터 과학의 초창기에 그는 이미 사람들이 '생각'할 수 있는 기계를 만들 수 있는 세상을 상상했던 것이다.
+    </div>
+  </div>
+
+  <!-- TAB 5 -->
+  <div class="tab-panel" id="panel-2-5">
+    <div class="tcard"><div class="lab">주제 (TOPIC)</div><div class="val">앨런 튜링이 제기한 '기계는 생각할 수 있는가'라는 질문과 튜링 테스트의 원리</div></div>
+    <div class="tcard"><div class="lab">요지 (MAIN IDEA)</div><div class="val">튜링은 기계 지능에 대한 사고의 틀을 처음으로 제시했다. 그는 기계가 인간과 구별되지 않을 만큼 모방하면 '생각한다'고 볼 수 있다는 튜링 테스트를 고안했다.</div></div>
+    <div class="shead">구조 흐름</div>
+    <div class="flow">
+      <div class="step"><b>도입</b> &middot; 튜링의 업적과 1950년 논문의 질문 '기계는 생각할 수 있는가'</div>
+      <div class="step"><b>전개</b> &middot; 모방 게임(튜링 테스트)의 절차 설명</div>
+      <div class="step"><b>핵심</b> &middot; 인간과 구별 불가하면 컴퓨터가 통과 = 생각 능력 추론</div>
+      <div class="step"><b>결론</b> &middot; 튜링은 '생각하는 기계'가 가능한 미래를 미리 상상함</div>
+    </div>
+  </div>
+
+  <!-- TAB 6 -->
+  <div class="tab-panel" id="panel-2-6">
+    <div class="bgbox">
+      <h4>앨런 튜링 (Alan Turing, 1912~1954)</h4>
+      영국의 수학자이자 컴퓨터 과학의 선구자. 모든 계산을 수행할 수 있는 이론적 기계 모델인 '튜링 머신' 개념을 제시해 현대 컴퓨터의 이론적 토대를 놓았다. 제2차 세계대전 때는 독일군의 암호 기계 '에니그마'를 해독하는 데 핵심적 역할을 했다.
+      <h4>튜링 테스트 (Turing Test)</h4>
+      기계가 인간과 구별되지 않을 만큼 자연스럽게 대화할 수 있다면 '지능이 있다'고 보자는 판별 기준이다. 기계의 내부 작동 원리가 아니라 '겉으로 드러나는 행동'으로 지능을 판단한다는 점이 특징이다. 오늘날 챗봇·생성형 AI 평가의 출발점으로 자주 언급된다.
+      <h4>imitation game</h4>
+      튜링이 논문에서 제안한 사고 실험의 원래 이름. 인간 심문자가 보이지 않는 두 상대(사람·기계)와 대화하며 누가 기계인지 알아맞히는 게임이다.
+    </div>
+  </div>
+
+  <!-- TAB 7 -->
+  <div class="tab-panel" id="panel-2-7">
+    <p class="hint">선택지를 클릭하면 정답·오답이 표시되고 해설이 나타납니다. ↺ 버튼으로 다시 풀 수 있습니다.</p>
+
+    <div class="quiz-q" id="p2q1">
+      <span class="q-tag">1. 주제 추론</span>
+      <div class="q-text">윗글의 주제로 가장 적절한 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q1',this)">① 컴퓨터 메모리의 발전 과정</div>
+      <div class="opt" data-correct="1" onclick="pick('p2q1',this)">② 튜링이 제기한 질문과 튜링 테스트의 원리</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q1',this)">③ 인간과 기계의 대화 예절</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q1',this)">④ 2차 대전 중 암호 해독의 역사</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q1',this)">⑤ 컴퓨터 과학자가 되는 방법</div>
+      <div class="explain" id="p2q1-ex">▶ 글 전체가 '기계는 생각할 수 있는가'라는 질문과 그것을 검증하는 튜링 테스트를 다룬다. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p2q1')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p2q2">
+      <span class="q-tag">2. 빈칸 추론</span>
+      <div class="q-text"><span class="en">If the participant failed to ______ one from the other, the computer had passed the Turing test.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p2q2',this)">① <span class="en">create</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p2q2',this)">② <span class="en">protect</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p2q2',this)">③ <span class="en">distinguish</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p2q2',this)">④ <span class="en">translate</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p2q2',this)">⑤ <span class="en">remember</span></div>
+      <div class="explain" id="p2q2-ex">▶ 컴퓨터와 인간의 답을 '구별하지' 못하면 통과이므로 distinguish가 적절. 정답 ③</div>
+      <button class="reset-btn" onclick="resetQ('p2q2')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p2q3">
+      <span class="q-tag">3. 어법 오류</span>
+      <div class="q-text">밑줄 친 부분 중 어법상 <b>틀린</b> 것은?<br><span class="en">Turing predicted that this pattern would eventually happen ①so consistently ②<u>what</u> machines would ③be considered ④intelligent, ⑤as he had imagined.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p2q3',this)">① <span class="en">so</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p2q3',this)">② <span class="en">what</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p2q3',this)">③ <span class="en">be considered</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p2q3',this)">④ <span class="en">intelligent</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p2q3',this)">⑤ <span class="en">as</span></div>
+      <div class="explain" id="p2q3-ex">▶ 'so ~ that' 구문이므로 what → that이 되어야 한다. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p2q3')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p2q4">
+      <span class="q-tag">4. 내용 불일치</span>
+      <div class="q-text">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q4',this)">① 튜링은 컴퓨터 메모리 개념을 개발한 것으로 유명했다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q4',this)">② 1950년 논문에서 '기계는 생각하는가'를 물었다.</div>
+      <div class="opt" data-correct="1" onclick="pick('p2q4',this)">③ 튜링 테스트에서는 참가자가 모든 답을 컴퓨터가 썼다고 가정한다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q4',this)">④ 참가자가 둘을 구별 못하면 컴퓨터가 테스트를 통과한 것이다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q4',this)">⑤ 튜링은 생각하는 기계가 가능한 미래를 상상했다.</div>
+      <div class="explain" id="p2q4-ex">▶ 참가자는 컴퓨터와 인간 중 '어느 쪽이 어느 답을 냈는지'를 구별하는 것이다. ③은 본문과 다름. 정답 ③</div>
+      <button class="reset-btn" onclick="resetQ('p2q4')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p2q5">
+      <span class="q-tag">5. 글의 순서</span>
+      <div class="q-text">주어진 글 다음에 이어질 순서로 가장 적절한 것은?<br><span class="en">This question led Turing to design the &ldquo;imitation game,&rdquo; also known as the &ldquo;Turing test.&rdquo;</span><br>
+      (A) <span class="en">After a set period, the participant would state which answers came from the computer and which from the human.</span><br>
+      (B) <span class="en">The game was simple: a participant exchanged typed interactions with two respondents, a computer and a human.</span><br>
+      (C) <span class="en">If the participant failed to distinguish one from the other, the computer had passed the test.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p2q5',this)">① (A) - (B) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q5',this)">② (A) - (C) - (B)</div>
+      <div class="opt" data-correct="1" onclick="pick('p2q5',this)">③ (B) - (A) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q5',this)">④ (C) - (A) - (B)</div>
+      <div class="opt" data-correct="0" onclick="pick('p2q5',this)">⑤ (C) - (B) - (A)</div>
+      <div class="explain" id="p2q5-ex">▶ 게임 규칙 소개(B) → 시간 후 판별 요청(A) → 구별 실패 시 통과(C). 정답 ③ (B)-(A)-(C)</div>
+      <button class="reset-btn" onclick="resetQ('p2q5')">↺ 다시풀기</button>
+    </div>
+
+    <div class="shead">서술형</div>
+    <div class="written-q">
+      <div class="q-text">[서술형 1] 빈칸 요약 &mdash; 다음 요약문의 빈칸을 본문에서 찾아 쓰시오.</div>
+      <div class="cond">조건: 본문에 쓰인 단어를 그대로 활용할 것.</div>
+      <p class="q-text" style="font-weight:500"><span class="en">In the Turing test, if a person cannot ______(1)______ the computer from the human, the machine is said to be able to ______(2)______ like a human.</span></p>
+      <textarea class="answer-box" placeholder="(1) =          /  (2) =          여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p2w1')">모범답안 보기</button>
+      <div class="model-answer" id="p2w1">▶ (1) distinguish &nbsp;/&nbsp; (2) think</div>
+    </div>
+    <div class="written-q">
+      <div class="q-text">[서술형 2] 튜링 테스트에서 컴퓨터가 '테스트를 통과했다(passed)'고 판단되는 조건을 영어로 쓰시오.</div>
+      <div class="cond">조건: 완전한 영어 문장으로, 25단어 내외. 'distinguish'를 사용할 것.</div>
+      <textarea class="answer-box" placeholder="Write in English"></textarea>
+      <button class="model-btn" onclick="toggleModel('p2w2')">모범답안 보기</button>
+      <div class="model-answer" id="p2w2">▶ When the human participant fails to distinguish the computer&rsquo;s answers from the human&rsquo;s answers, the computer is considered to have passed the Turing test.</div>
+    </div>
+  </div>
+
+  </div><!-- /content -->
+</div><!-- /passage-2 -->
+
+<!-- ===================== PASSAGE 3 ===================== -->
+<div class="passage-section" id="passage-3">
+  <div class="tabbar">
+    <button class="tab active" id="tab-3-1" onclick="selectTab(3,1)">전문</button>
+    <button class="tab" id="tab-3-2" onclick="selectTab(3,2)">문장분석</button>
+    <button class="tab" id="tab-3-3" onclick="selectTab(3,3)">핵심단어·표현</button>
+    <button class="tab" id="tab-3-4" onclick="selectTab(3,4)">전문해석</button>
+    <button class="tab" id="tab-3-5" onclick="selectTab(3,5)">주제와 요지</button>
+    <button class="tab" id="tab-3-6" onclick="selectTab(3,6)">배경지식</button>
+    <button class="tab" id="tab-3-7" onclick="selectTab(3,7)">변형문제</button>
+  </div>
+  <div class="content">
+  <div class="ptitle">Lesson 3 · Passage 03</div>
+  <div class="phead">ELIZA &mdash; The First Chatbot (1964&ndash;1967)</div>
+
+  <!-- TAB 1 -->
+  <div class="tab-panel show" id="panel-3-1">
+    <div class="fulltext">
+      <p>ELIZA, the first chatbot, was designed by Joseph Weizenbaum, a professor at MIT&rsquo;s artificial intelligence laboratory between 1964 and 1967. It was programmed to communicate with users, playing the role of a psychotherapist. When users typed questions and answers in the input box on the screen, ELIZA would give pre-programmed replies using a pattern-matching technique.</p>
+      <p>Weizenbaum claimed that ELIZA did not genuinely understand human language and that it was only programmed to follow pre-scripted patterns. However, users&rsquo; reactions to the program were quite surprising. The users felt like they were talking to someone who understood their input. They shared their worries and thoughts about their lives with ELIZA as if they were talking to a real psychotherapist.</p>
+    </div>
+  </div>
+
+  <!-- TAB 2 문장분석 -->
+  <div class="tab-panel" id="panel-3-2">
+    <div class="sent">
+      <span class="snum">1</span>
+      <div class="ebox">ELIZA, the first chatbot, was designed by Joseph Weizenbaum, a professor at MIT&rsquo;s artificial intelligence laboratory between 1964 and 1967.</div>
+      <div class="slash">ELIZA, <b>the first chatbot</b>, <b>was designed by</b> Joseph Weizenbaum, / <b>a professor</b> at MIT&rsquo;s AI laboratory / between 1964 and 1967.</div>
+      <div class="ktr">최초의 챗봇인 ELIZA는 / Joseph Weizenbaum에 의해 설계되었다 / MIT 인공지능 연구소의 교수인 / 1964년에서 1967년 사이에.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 동격 콤마</span> <span class="ge">&#9654; ELIZA, the first chatbot,</span> <span class="gp">&#9733; 주어를 부연 설명</span><br>
+        <span class="gi">&#9670; 수동태</span> <span class="ge">&#9654; was designed by</span> <span class="gp">&#9733; 행위자 by+사람</span><br>
+        <span class="gi">&#9670; 동격</span> <span class="ge">&#9654; Weizenbaum, a professor ...</span> <span class="gp">&#9733; 사람=직업 부연</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">2</span>
+      <div class="ebox">It was programmed to communicate with users, playing the role of a psychotherapist.</div>
+      <div class="slash">It <b>was programmed to communicate</b> with users, / <b>playing</b> the role of a psychotherapist.</div>
+      <div class="ktr">그것은 사용자와 소통하도록 프로그래밍되었다 / 정신과 의사의 역할을 하면서.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 수동태+to부정사</span> <span class="ge">&#9654; was programmed to communicate</span> <span class="gp">&#9733; '~하도록 프로그래밍되다'</span><br>
+        <span class="gi">&#9670; 분사구문(동시동작)</span> <span class="ge">&#9654; playing the role</span> <span class="gp">&#9733; '~하면서', = while it played</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">3</span>
+      <div class="ebox">When users typed questions and answers in the input box on the screen, ELIZA would give pre-programmed replies using a pattern-matching technique.</div>
+      <div class="slash"><b>When</b> users typed questions and answers in the input box, / ELIZA <b>would</b> give pre-programmed replies / <b>using</b> a pattern-matching technique.</div>
+      <div class="ktr">사용자가 화면의 입력창에 질문과 답을 입력하면, / ELIZA는 미리 프로그래밍된 응답을 주곤 했다 / 패턴 매칭 기법을 사용하여.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 시간 부사절 When</span> <span class="ge">&#9654; When users typed</span> <span class="gp">&#9733; '~할 때'</span><br>
+        <span class="gi">&#9670; 과거의 습관 would</span> <span class="ge">&#9654; would give</span> <span class="gp">&#9733; '~하곤 했다'</span><br>
+        <span class="gi">&#9670; 분사구문</span> <span class="ge">&#9654; using a technique</span> <span class="gp">&#9733; '~을 사용하여', 방법</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">4</span>
+      <div class="ebox">Weizenbaum claimed that ELIZA did not genuinely understand human language and that it was only programmed to follow pre-scripted patterns.</div>
+      <div class="slash">Weizenbaum claimed <b>that</b> ELIZA did not genuinely understand human language / <b>and that</b> it was only programmed to follow pre-scripted patterns.</div>
+      <div class="ktr">Weizenbaum은 주장했다 / ELIZA가 인간 언어를 진정으로 이해한 것이 아니라고 / 그리고 그것이 미리 짜인 패턴을 따르도록 프로그래밍되었을 뿐이라고.</div>
+      <div class="gram">
+        <span class="gi">&#9670; that절 병렬</span> <span class="ge">&#9654; claimed that ... and that ...</span> <span class="gp">&#9733; 목적어 명사절 둘이 and로 연결</span><br>
+        <span class="gi">&#9670; 부분부정/강조 only</span> <span class="ge">&#9654; only programmed</span> <span class="gp">&#9733; '~할 뿐'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">5</span>
+      <div class="ebox">However, users&rsquo; reactions to the program were quite surprising.</div>
+      <div class="slash"><b>However</b>, / users&rsquo; reactions to the program / were quite <b>surprising</b>.</div>
+      <div class="ktr">하지만, / 그 프로그램에 대한 사용자들의 반응은 / 꽤 놀라웠다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 역접 연결어</span> <span class="ge">&#9654; However</span> <span class="gp">&#9733; 앞 내용과 대조</span><br>
+        <span class="gi">&#9670; 감정유발 현재분사</span> <span class="ge">&#9654; surprising</span> <span class="gp">&#9733; '놀라게 하는', surprised와 구별</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">6</span>
+      <div class="ebox">The users felt like they were talking to someone who understood their input.</div>
+      <div class="slash">The users felt <b>like</b> they were talking to someone / <b>who</b> understood their input.</div>
+      <div class="ktr">사용자들은 누군가와 이야기하고 있는 것처럼 느꼈다 / 자신의 입력을 이해하는.</div>
+      <div class="gram">
+        <span class="gi">&#9670; feel like+절</span> <span class="ge">&#9654; felt like they were talking</span> <span class="gp">&#9733; '~인 것처럼 느끼다'</span><br>
+        <span class="gi">&#9670; 주격 관계대명사 who</span> <span class="ge">&#9654; someone who understood</span> <span class="gp">&#9733; 선행사 someone</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">7</span>
+      <div class="ebox">They shared their worries and thoughts about their lives with ELIZA as if they were talking to a real psychotherapist.</div>
+      <div class="slash">They shared their worries and thoughts about their lives with ELIZA / <b>as if</b> they were talking to a real psychotherapist.</div>
+      <div class="ktr">그들은 삶에 대한 걱정과 생각을 ELIZA와 공유했다 / 마치 진짜 정신과 의사와 이야기하고 있는 것처럼.</div>
+      <div class="gram">
+        <span class="gi">&#9670; share A with B</span> <span class="ge">&#9654; shared ... with ELIZA</span> <span class="gp">&#9733; 'B와 A를 공유하다'</span><br>
+        <span class="gi">&#9670; as if 가정법</span> <span class="ge">&#9654; as if they were talking</span> <span class="gp">&#9733; '마치 ~인 것처럼'</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-panel" id="panel-3-3">
+    <div class="word"><span class="w">chatbot</span><span class="pos">n.</span><span class="mean">챗봇, 대화형 프로그램</span><span class="deriv">chat (v./n.) 잡담하다</span></div>
+    <div class="word"><span class="w">design</span><span class="pos">v.</span><span class="mean">설계하다, 고안하다</span><span class="deriv">designer (n.) 설계자</span></div>
+    <div class="word"><span class="w">laboratory</span><span class="pos">n.</span><span class="mean">실험실, 연구소</span><span class="deriv">lab (축약형)</span></div>
+    <div class="word"><span class="w">communicate</span><span class="pos">v.</span><span class="mean">소통하다, 의사소통하다</span><span class="deriv">communication (n.) 소통</span></div>
+    <div class="word"><span class="w">psychotherapist</span><span class="pos">n.</span><span class="mean">정신과 의사, 심리 치료사</span><span class="deriv">therapy (n.) 치료</span></div>
+    <div class="word"><span class="w">pre-programmed</span><span class="pos">adj.</span><span class="mean">미리 프로그래밍된</span><span class="deriv">program (v.) 프로그래밍하다</span></div>
+    <div class="word"><span class="w">technique</span><span class="pos">n.</span><span class="mean">기법, 기술</span><span class="deriv">technical (adj.) 기술적인</span></div>
+    <div class="word"><span class="w">claim</span><span class="pos">v.</span><span class="mean">주장하다</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">genuinely</span><span class="pos">adv.</span><span class="mean">진정으로, 진짜로</span><span class="deriv">genuine (adj.) 진짜의</span></div>
+    <div class="word"><span class="w">pre-scripted</span><span class="pos">adj.</span><span class="mean">미리 짜인, 사전 작성된</span><span class="deriv">script (n.) 대본</span></div>
+    <div class="word"><span class="w">reaction</span><span class="pos">n.</span><span class="mean">반응</span><span class="deriv">react (v.) 반응하다</span></div>
+    <div class="word"><span class="w">surprising</span><span class="pos">adj.</span><span class="mean">놀라운</span><span class="deriv">surprise (v./n.) 놀라게 하다</span></div>
+    <div class="word"><span class="w">as if</span><span class="pos">표현</span><span class="mean">마치 ~인 것처럼</span><span class="deriv">&mdash;</span></div>
+  </div>
+
+  <!-- TAB 4 -->
+  <div class="tab-panel" id="panel-3-4">
+    <div class="trbox">
+      최초의 챗봇인 ELIZA는 1964년에서 1967년 사이에 MIT 인공지능 연구소의 교수였던 Joseph Weizenbaum에 의해 설계되었다. 그것은 정신과 의사의 역할을 하면서 사용자와 소통하도록 프로그래밍되었다. 사용자가 화면의 입력창에 질문과 답을 입력하면, ELIZA는 패턴 매칭 기법을 사용해 미리 프로그래밍된 응답을 내놓곤 했다.
+      <br><br>
+      Weizenbaum은 ELIZA가 인간의 언어를 진정으로 이해한 것이 아니라 단지 미리 짜인 패턴을 따르도록 프로그래밍되었을 뿐이라고 주장했다. 그러나 이 프로그램에 대한 사용자들의 반응은 꽤 놀라웠다. 사용자들은 자신의 말을 이해해 주는 누군가와 이야기하고 있는 것처럼 느꼈다. 그들은 마치 진짜 정신과 의사와 이야기하듯 자신의 삶에 대한 걱정과 생각을 ELIZA와 나누었다.
+    </div>
+  </div>
+
+  <!-- TAB 5 -->
+  <div class="tab-panel" id="panel-3-5">
+    <div class="tcard"><div class="lab">주제 (TOPIC)</div><div class="val">최초의 챗봇 ELIZA의 작동 방식과 그에 대한 사용자들의 예상 밖 반응</div></div>
+    <div class="tcard"><div class="lab">요지 (MAIN IDEA)</div><div class="val">ELIZA는 패턴을 따르도록 프로그래밍된 단순한 챗봇이었지만, 사용자들은 마치 진짜 사람(정신과 의사)과 대화하는 것처럼 느끼고 속마음을 털어놓았다.</div></div>
+    <div class="shead">구조 흐름</div>
+    <div class="flow">
+      <div class="step"><b>도입</b> &middot; ELIZA의 개발자·시기·역할(정신과 의사) 소개</div>
+      <div class="step"><b>전개</b> &middot; 패턴 매칭으로 미리 정해진 응답을 내놓는 작동 방식</div>
+      <div class="step"><b>대조</b> &middot; 개발자는 '진짜 이해 아님'이라 했지만 (However)</div>
+      <div class="step"><b>결론</b> &middot; 사용자는 진짜 대화처럼 느끼고 속마음을 공유</div>
+    </div>
+  </div>
+
+  <!-- TAB 6 -->
+  <div class="tab-panel" id="panel-3-6">
+    <div class="bgbox">
+      <h4>ELIZA와 'ELIZA 효과'</h4>
+      ELIZA는 1966년 무렵 MIT의 Joseph Weizenbaum이 만든 초기 대화 프로그램으로, 특히 심리 상담사를 흉내 낸 'DOCTOR' 스크립트가 유명하다. 사용자의 말에서 핵심 단어를 골라 되묻는 단순한 방식이었지만, 사람들은 컴퓨터가 자신을 이해한다고 믿었다. 이렇게 단순한 프로그램에 사람의 감정·이해 능력을 과도하게 부여하는 현상을 'ELIZA 효과(ELIZA effect)'라고 부른다.
+      <h4>패턴 매칭(pattern matching)</h4>
+      입력된 문장에서 특정 단어나 형태를 찾아 미리 정해 둔 규칙대로 답을 만들어 내는 방식이다. 문장의 '의미'를 이해하는 것이 아니라 '형태'에 반응하는 것이 핵심이다.
+      <h4>의의</h4>
+      ELIZA는 오늘날 챗봇과 음성 비서의 먼 조상으로 평가되며, '기계가 정말 이해하는가, 이해하는 것처럼 보일 뿐인가'라는 질문을 일찍 던졌다.
+    </div>
+  </div>
+
+  <!-- TAB 7 -->
+  <div class="tab-panel" id="panel-3-7">
+    <p class="hint">선택지를 클릭하면 정답·오답이 표시되고 해설이 나타납니다. ↺ 버튼으로 다시 풀 수 있습니다.</p>
+
+    <div class="quiz-q" id="p3q1">
+      <span class="q-tag">1. 주제 추론</span>
+      <div class="q-text">윗글의 주제로 가장 적절한 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q1',this)">① 정신과 치료의 과학적 효과</div>
+      <div class="opt" data-correct="1" onclick="pick('p3q1',this)">② 최초의 챗봇 ELIZA의 작동 방식과 사용자 반응</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q1',this)">③ MIT 연구소의 설립 역사</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q1',this)">④ 인간 언어의 복잡한 구조</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q1',this)">⑤ 패턴 매칭 알고리즘의 수학적 원리</div>
+      <div class="explain" id="p3q1-ex">▶ ELIZA가 어떻게 작동했고, 그에 대한 사용자 반응이 어땠는지가 핵심이다. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p3q1')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p3q2">
+      <span class="q-tag">2. 빈칸 추론</span>
+      <div class="q-text"><span class="en">The users felt like they were talking to someone who ______ their input.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p3q2',this)">① <span class="en">ignored</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p3q2',this)">② <span class="en">recorded</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p3q2',this)">③ <span class="en">understood</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p3q2',this)">④ <span class="en">deleted</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p3q2',this)">⑤ <span class="en">translated</span></div>
+      <div class="explain" id="p3q2-ex">▶ 사용자는 자신을 '이해해 주는' 상대와 말하는 듯 느꼈다. understood가 적절. 정답 ③</div>
+      <button class="reset-btn" onclick="resetQ('p3q2')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p3q3">
+      <span class="q-tag">3. 어법 오류</span>
+      <div class="q-text">밑줄 친 부분 중 어법상 <b>틀린</b> 것은?<br><span class="en">It was ①programmed to ②communicate with users, ③<u>play</u> the role of a psychotherapist and ④giving ⑤pre-programmed replies.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p3q3',this)">① <span class="en">programmed</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p3q3',this)">② <span class="en">communicate</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p3q3',this)">③ <span class="en">play</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p3q3',this)">④ <span class="en">giving</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p3q3',this)">⑤ <span class="en">pre-programmed</span></div>
+      <div class="explain" id="p3q3-ex">▶ giving과 병렬을 이루는 분사구문이어야 하므로 play → playing. 정답 ③</div>
+      <button class="reset-btn" onclick="resetQ('p3q3')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p3q4">
+      <span class="q-tag">4. 내용 불일치</span>
+      <div class="q-text">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q4',this)">① ELIZA는 Weizenbaum이 설계했다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q4',this)">② ELIZA는 정신과 의사 역할을 하도록 만들어졌다.</div>
+      <div class="opt" data-correct="1" onclick="pick('p3q4',this)">③ Weizenbaum은 ELIZA가 인간 언어를 진정으로 이해했다고 주장했다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q4',this)">④ ELIZA는 패턴 매칭 기법으로 응답했다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q4',this)">⑤ 사용자들은 자신의 걱정을 ELIZA와 나누었다.</div>
+      <div class="explain" id="p3q4-ex">▶ 개발자는 ELIZA가 언어를 '진정으로 이해하지 못한다'고 했다. ③은 반대. 정답 ③</div>
+      <button class="reset-btn" onclick="resetQ('p3q4')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p3q5">
+      <span class="q-tag">5. 글의 순서</span>
+      <div class="q-text">주어진 글 다음에 이어질 순서로 가장 적절한 것은?<br><span class="en">ELIZA was programmed to communicate with users, playing the role of a psychotherapist.</span><br>
+      (A) <span class="en">However, users&rsquo; reactions to the program were quite surprising.</span><br>
+      (B) <span class="en">Weizenbaum claimed that ELIZA did not genuinely understand human language.</span><br>
+      (C) <span class="en">They shared their worries with ELIZA as if talking to a real psychotherapist.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p3q5',this)">① (A) - (B) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q5',this)">② (A) - (C) - (B)</div>
+      <div class="opt" data-correct="1" onclick="pick('p3q5',this)">③ (B) - (A) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q5',this)">④ (C) - (A) - (B)</div>
+      <div class="opt" data-correct="0" onclick="pick('p3q5',this)">⑤ (C) - (B) - (A)</div>
+      <div class="explain" id="p3q5-ex">▶ 개발자의 주장(B) → 그러나 놀라운 반응(A) → 진짜처럼 속마음 공유(C). 정답 ③ (B)-(A)-(C)</div>
+      <button class="reset-btn" onclick="resetQ('p3q5')">↺ 다시풀기</button>
+    </div>
+
+    <div class="shead">서술형</div>
+    <div class="written-q">
+      <div class="q-text">[서술형 1] 빈칸 요약 &mdash; 다음 요약문의 빈칸을 본문에서 찾아 쓰시오.</div>
+      <div class="cond">조건: 본문에 쓰인 단어를 그대로 활용할 것.</div>
+      <p class="q-text" style="font-weight:500"><span class="en">Although ELIZA only followed ______(1)______ patterns, users felt as if they were talking to a real ______(2)______.</span></p>
+      <textarea class="answer-box" placeholder="(1) =          /  (2) =          여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p3w1')">모범답안 보기</button>
+      <div class="model-answer" id="p3w1">▶ (1) pre-scripted &nbsp;/&nbsp; (2) psychotherapist</div>
+    </div>
+    <div class="written-q">
+      <div class="q-text">[서술형 2] 개발자 Weizenbaum의 주장과 실제 사용자들의 반응이 어떻게 달랐는지 우리말로 쓰시오.</div>
+      <div class="cond">조건: '이해'라는 단어를 포함하여 한 문장으로 쓸 것.</div>
+      <textarea class="answer-box" placeholder="여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p3w2')">모범답안 보기</button>
+      <div class="model-answer" id="p3w2">▶ Weizenbaum은 ELIZA가 인간 언어를 진정으로 이해하지 못한다고 주장했지만, 사용자들은 마치 자신을 이해해 주는 진짜 사람과 대화하는 것처럼 느꼈다.</div>
+    </div>
+  </div>
+
+  </div><!-- /content -->
+</div><!-- /passage-3 -->
+
+<!-- ===================== PASSAGE 4 ===================== -->
+<div class="passage-section" id="passage-4">
+  <div class="tabbar">
+    <button class="tab active" id="tab-4-1" onclick="selectTab(4,1)">전문</button>
+    <button class="tab" id="tab-4-2" onclick="selectTab(4,2)">문장분석</button>
+    <button class="tab" id="tab-4-3" onclick="selectTab(4,3)">핵심단어·표현</button>
+    <button class="tab" id="tab-4-4" onclick="selectTab(4,4)">전문해석</button>
+    <button class="tab" id="tab-4-5" onclick="selectTab(4,5)">주제와 요지</button>
+    <button class="tab" id="tab-4-6" onclick="selectTab(4,6)">배경지식</button>
+    <button class="tab" id="tab-4-7" onclick="selectTab(4,7)">변형문제</button>
+  </div>
+  <div class="content">
+  <div class="ptitle">Lesson 3 · Passage 04</div>
+  <div class="phead">A Neural Network Identifies Images (2011)</div>
+
+  <!-- TAB 1 -->
+  <div class="tab-panel show" id="panel-4-1">
+    <div class="fulltext">
+      <p>In 2011, computer engineer Jeff Dean and Stanford University computer science professor Andrew Ng founded a deep learning artificial intelligence research team and created one of the largest neural networks ever built. Their goal was to make the network act like a human brain and train itself to recognize the images without any human intervention. A network of 16,000 computer processors was connected, and these processors were presented with 10 million random images from online videos.</p>
+      <p>The engineers didn&rsquo;t instruct the neural network to come up with any specific information or classify the images. They waited to find out if the neural network could naturally find patterns in the video images and form classifications in an unsupervised manner. After the neural network processed the image data for three days, it was able to detect three images: a human face, a human body, and a cat. This seemingly simple research represented a significant advancement in the unsupervised image recognition tasks of neural networks and marked the beginning of a new era of artificial intelligence research.</p>
+    </div>
+  </div>
+
+  <!-- TAB 2 문장분석 -->
+  <div class="tab-panel" id="panel-4-2">
+    <div class="sent">
+      <span class="snum">1</span>
+      <div class="ebox">In 2011, computer engineer Jeff Dean and Stanford University computer science professor Andrew Ng founded a deep learning artificial intelligence research team and created one of the largest neural networks ever built.</div>
+      <div class="slash">In 2011, / Jeff Dean and Andrew Ng <b>founded</b> a deep learning AI research team / and <b>created one of the largest neural networks</b> ever built.</div>
+      <div class="ktr">2011년에, / 제프 딘과 앤드루 응은 딥러닝 AI 연구팀을 설립했다 / 그리고 지금까지 만들어진 것 중 가장 큰 신경망 중 하나를 만들었다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 동사 병렬</span> <span class="ge">&#9654; founded ... and created ...</span> <span class="gp">&#9733; 두 과거동사 병렬</span><br>
+        <span class="gi">&#9670; one of the+최상급+복수</span> <span class="ge">&#9654; one of the largest networks</span> <span class="gp">&#9733; '가장 ~한 것 중 하나'</span><br>
+        <span class="gi">&#9670; 과거분사 수식</span> <span class="ge">&#9654; (ever) built</span> <span class="gp">&#9733; networks 수식</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">2</span>
+      <div class="ebox">Their goal was to make the network act like a human brain and train itself to recognize the images without any human intervention.</div>
+      <div class="slash">Their goal was <b>to make</b> the network <b>act</b> like a human brain / and train itself to recognize the images / <b>without</b> any human intervention.</div>
+      <div class="ktr">그들의 목표는 그 신경망이 인간의 뇌처럼 작동하게 하는 것이었다 / 그리고 스스로 이미지를 인식하도록 훈련시키는 것 / 어떠한 인간의 개입도 없이.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 보어 to부정사</span> <span class="ge">&#9654; goal was to make</span> <span class="gp">&#9733; '~하는 것'</span><br>
+        <span class="gi">&#9670; 사역동사 make+O+동사원형</span> <span class="ge">&#9654; make the network act</span> <span class="gp">&#9733; act, train 병렬</span><br>
+        <span class="gi">&#9670; 재귀대명사</span> <span class="ge">&#9654; train itself</span> <span class="gp">&#9733; 주어=목적어, '스스로'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">3</span>
+      <div class="ebox">A network of 16,000 computer processors was connected, and these processors were presented with 10 million random images from online videos.</div>
+      <div class="slash">A network of 16,000 computer processors <b>was connected</b>, / and these processors <b>were presented with</b> 10 million random images / from online videos.</div>
+      <div class="ktr">16,000개의 컴퓨터 프로세서로 이루어진 망이 연결되었다, / 그리고 이 프로세서들은 1천만 개의 무작위 이미지를 제공받았다 / 온라인 영상에서 가져온.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 수동태</span> <span class="ge">&#9654; was connected</span> <span class="gp">&#9733; 단수주어 a network 일치</span><br>
+        <span class="gi">&#9670; present A with B(수동)</span> <span class="ge">&#9654; were presented with images</span> <span class="gp">&#9733; 'B를 제공받다'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">4</span>
+      <div class="ebox">The engineers didn&rsquo;t instruct the neural network to come up with any specific information or classify the images.</div>
+      <div class="slash">The engineers didn&rsquo;t <b>instruct</b> the neural network <b>to come up with</b> any specific information / <b>or</b> classify the images.</div>
+      <div class="ktr">그 공학자들은 신경망에게 어떤 구체적 정보를 만들어 내라고 지시하지 않았다 / 또는 이미지를 분류하라고도.</div>
+      <div class="gram">
+        <span class="gi">&#9670; instruct+O+to부정사</span> <span class="ge">&#9654; instruct the network to come up</span> <span class="gp">&#9733; '~에게 …하라고 지시하다'</span><br>
+        <span class="gi">&#9670; to부정사 병렬(to 생략)</span> <span class="ge">&#9654; to come up with ... or classify</span> <span class="gp">&#9733; 반복 to 생략 가능</span><br>
+        <span class="gi">&#9670; come up with</span> <span class="ge">&#9654; come up with information</span> <span class="gp">&#9733; '~을 생각해 내다'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">5</span>
+      <div class="ebox">They waited to find out if the neural network could naturally find patterns in the video images and form classifications in an unsupervised manner.</div>
+      <div class="slash">They waited <b>to find out</b> <b>if</b> the neural network could naturally find patterns in the video images / and form classifications / <b>in an unsupervised manner</b>.</div>
+      <div class="ktr">그들은 알아내기 위해 기다렸다 / 신경망이 영상 이미지에서 자연스럽게 패턴을 찾고 / 분류를 형성할 수 있을지 / 비지도 방식으로.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 명사절 if</span> <span class="ge">&#9654; find out if ~</span> <span class="gp">&#9733; '~인지 (아닌지)'</span><br>
+        <span class="gi">&#9670; 조동사+동사 병렬</span> <span class="ge">&#9654; could find ... and form</span> <span class="gp">&#9733; could 공유</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">6</span>
+      <div class="ebox">After the neural network processed the image data for three days, it was able to detect three images: a human face, a human body, and a cat.</div>
+      <div class="slash"><b>After</b> the neural network processed the image data for three days, / it <b>was able to detect</b> three images: / a human face, a human body, and a cat.</div>
+      <div class="ktr">신경망이 3일 동안 이미지 데이터를 처리한 후에, / 그것은 세 가지 이미지를 감지할 수 있었다: / 사람의 얼굴, 사람의 몸, 그리고 고양이.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 시간 부사절 After</span> <span class="ge">&#9654; After ... processed</span> <span class="gp">&#9733; '~한 후에'</span><br>
+        <span class="gi">&#9670; be able to</span> <span class="ge">&#9654; was able to detect</span> <span class="gp">&#9733; = could, '~할 수 있었다'</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">7</span>
+      <div class="ebox">This seemingly simple research represented a significant advancement in the unsupervised image recognition tasks of neural networks and marked the beginning of a new era of artificial intelligence research.</div>
+      <div class="slash">This <b>seemingly</b> simple research <b>represented</b> a significant advancement / in the unsupervised image recognition tasks of neural networks / and <b>marked</b> the beginning of a new era of AI research.</div>
+      <div class="ktr">이 겉보기에 단순한 연구는 상당한 발전을 나타냈다 / 신경망의 비지도 이미지 인식 작업에서 / 그리고 AI 연구의 새로운 시대의 시작을 알렸다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 부사 seemingly</span> <span class="ge">&#9654; seemingly simple</span> <span class="gp">&#9733; '겉보기에', 형용사 수식</span><br>
+        <span class="gi">&#9670; 동사 병렬</span> <span class="ge">&#9654; represented ... and marked ...</span> <span class="gp">&#9733; 주어 research에 두 동사</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-panel" id="panel-4-3">
+    <div class="word"><span class="w">found</span><span class="pos">v.</span><span class="mean">설립하다, 창설하다</span><span class="deriv">foundation (n.) 설립, 기초</span></div>
+    <div class="word"><span class="w">neural network</span><span class="pos">n.</span><span class="mean">신경망</span><span class="deriv">neural (adj.) 신경의</span></div>
+    <div class="word"><span class="w">recognize</span><span class="pos">v.</span><span class="mean">인식하다, 알아보다</span><span class="deriv">recognition (n.) 인식</span></div>
+    <div class="word"><span class="w">intervention</span><span class="pos">n.</span><span class="mean">개입, 간섭</span><span class="deriv">intervene (v.) 개입하다</span></div>
+    <div class="word"><span class="w">connect</span><span class="pos">v.</span><span class="mean">연결하다</span><span class="deriv">connection (n.) 연결</span></div>
+    <div class="word"><span class="w">instruct</span><span class="pos">v.</span><span class="mean">지시하다, 가르치다</span><span class="deriv">instruction (n.) 지시</span></div>
+    <div class="word"><span class="w">come up with</span><span class="pos">표현</span><span class="mean">~을 생각해 내다, 떠올리다</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">classify</span><span class="pos">v.</span><span class="mean">분류하다</span><span class="deriv">classification (n.) 분류</span></div>
+    <div class="word"><span class="w">unsupervised</span><span class="pos">adj.</span><span class="mean">비지도의, 감독받지 않는</span><span class="deriv">supervise (v.) 감독하다</span></div>
+    <div class="word"><span class="w">process</span><span class="pos">v.</span><span class="mean">처리하다</span><span class="deriv">processor (n.) 처리 장치</span></div>
+    <div class="word"><span class="w">detect</span><span class="pos">v.</span><span class="mean">감지하다, 발견하다</span><span class="deriv">detection (n.) 탐지</span></div>
+    <div class="word"><span class="w">seemingly</span><span class="pos">adv.</span><span class="mean">겉보기에, 외견상</span><span class="deriv">seem (v.) ~처럼 보이다</span></div>
+    <div class="word"><span class="w">advancement</span><span class="pos">n.</span><span class="mean">발전, 진보</span><span class="deriv">advance (v.) 발전하다</span></div>
+    <div class="word"><span class="w">era</span><span class="pos">n.</span><span class="mean">시대</span><span class="deriv">&mdash;</span></div>
+  </div>
+
+  <!-- TAB 4 -->
+  <div class="tab-panel" id="panel-4-4">
+    <div class="trbox">
+      2011년, 컴퓨터 공학자 제프 딘과 스탠퍼드 대학 컴퓨터 과학 교수 앤드루 응은 딥러닝 인공지능 연구팀을 설립하고, 그때까지 만들어진 것 중 가장 큰 신경망 중 하나를 만들었다. 그들의 목표는 그 신경망이 인간의 뇌처럼 작동하게 하고, 어떠한 인간의 개입도 없이 스스로 이미지를 인식하도록 훈련시키는 것이었다. 16,000개의 컴퓨터 프로세서로 이루어진 망이 연결되었고, 이 프로세서들에는 온라인 영상에서 가져온 1천만 개의 무작위 이미지가 제공되었다.
+      <br><br>
+      공학자들은 신경망에게 어떤 구체적인 정보를 만들어 내거나 이미지를 분류하라고 지시하지 않았다. 그들은 신경망이 영상 이미지 속에서 자연스럽게 패턴을 찾고 비지도 방식으로 스스로 분류를 형성할 수 있을지 알아내기 위해 기다렸다. 신경망이 3일 동안 이미지 데이터를 처리한 후, 그것은 사람의 얼굴, 사람의 몸, 그리고 고양이라는 세 가지 이미지를 감지해 낼 수 있었다. 이 겉보기에 단순한 연구는 신경망의 비지도 이미지 인식 작업에서 상당한 발전을 보여 주었고, 인공지능 연구의 새로운 시대의 시작을 알렸다.
+    </div>
+  </div>
+
+  <!-- TAB 5 -->
+  <div class="tab-panel" id="panel-4-5">
+    <div class="tcard"><div class="lab">주제 (TOPIC)</div><div class="val">인간의 개입 없이 스스로 이미지를 인식해 낸 2011년 신경망 실험의 의의</div></div>
+    <div class="tcard"><div class="lab">요지 (MAIN IDEA)</div><div class="val">2011년 거대 신경망이 인간의 지시 없이 스스로 패턴을 찾아 얼굴·몸·고양이를 인식했다. 이는 비지도 이미지 인식의 큰 진전이자 AI 연구의 새 시대를 연 사건이었다.</div></div>
+    <div class="shead">구조 흐름</div>
+    <div class="flow">
+      <div class="step"><b>도입</b> &middot; 2011년 거대 신경망 연구팀 설립과 목표(인간 개입 없는 학습)</div>
+      <div class="step"><b>전개</b> &middot; 16,000개 프로세서에 1천만 장 무작위 이미지 제공</div>
+      <div class="step"><b>실험</b> &middot; 지시 없이 스스로 패턴·분류를 찾는지 관찰</div>
+      <div class="step"><b>결과·의의</b> &middot; 3일 후 얼굴·몸·고양이 감지 → AI 연구 새 시대의 시작</div>
+    </div>
+  </div>
+
+  <!-- TAB 6 -->
+  <div class="tab-panel" id="panel-4-6">
+    <div class="bgbox">
+      <h4>'구글 고양이' 실험 (2011~2012)</h4>
+      본문의 연구는 흔히 '구글 브레인 고양이 실험'으로 불린다. 연구진은 유튜브 영상에서 뽑은 수많은 이미지를 신경망에 보여 주었는데, '고양이'라는 정답을 한 번도 알려 주지 않았다. 그런데도 신경망은 스스로 고양이의 특징을 학습해 '고양이' 개념에 반응하는 뉴런을 만들어 냈다.
+      <h4>지도학습 vs 비지도학습</h4>
+      지도학습(supervised)은 '이것은 고양이'라는 정답표(라벨)를 주고 가르치는 방식이다. 비지도학습(unsupervised)은 정답 없이 데이터 속 규칙·패턴을 기계가 스스로 찾게 하는 방식이다. 본문 실험은 후자에 해당해 더 큰 의미가 있었다.
+      <h4>딥러닝(deep learning)</h4>
+      인간 뇌의 신경망 구조를 본뜬 여러 층(layer)의 인공 신경망으로 데이터를 학습하는 기술이다. 오늘날 음성 인식, 이미지 인식, 생성형 AI의 핵심 기반이다.
+    </div>
+  </div>
+
+  <!-- TAB 7 -->
+  <div class="tab-panel" id="panel-4-7">
+    <p class="hint">선택지를 클릭하면 정답·오답이 표시되고 해설이 나타납니다. ↺ 버튼으로 다시 풀 수 있습니다.</p>
+
+    <div class="quiz-q" id="p4q1">
+      <span class="q-tag">1. 주제 추론</span>
+      <div class="q-text">윗글의 주제로 가장 적절한 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q1',this)">① 온라인 영상 데이터의 저작권 문제</div>
+      <div class="opt" data-correct="1" onclick="pick('p4q1',this)">② 인간 개입 없이 스스로 이미지를 인식한 신경망 실험의 의의</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q1',this)">③ 컴퓨터 프로세서의 하드웨어 발전사</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q1',this)">④ 고양이의 시각 인지 능력 연구</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q1',this)">⑤ 스탠퍼드 대학의 연구 지원 정책</div>
+      <div class="explain" id="p4q1-ex">▶ 핵심은 비지도 방식으로 스스로 패턴을 찾아낸 신경망 실험과 그 의의다. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p4q1')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p4q2">
+      <span class="q-tag">2. 빈칸 추론</span>
+      <div class="q-text"><span class="en">Their goal was to make the network train ______ to recognize the images without any human intervention.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p4q2',this)">① <span class="en">them</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p4q2',this)">② <span class="en">us</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p4q2',this)">③ <span class="en">itself</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p4q2',this)">④ <span class="en">himself</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p4q2',this)">⑤ <span class="en">others</span></div>
+      <div class="explain" id="p4q2-ex">▶ 신경망이 '스스로'를 훈련시키는 것이므로 재귀대명사 itself. 정답 ③</div>
+      <button class="reset-btn" onclick="resetQ('p4q2')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p4q3">
+      <span class="q-tag">3. 어법 오류</span>
+      <div class="q-text">밑줄 친 부분 중 어법상 <b>틀린</b> 것은?<br><span class="en">A network of 16,000 processors ①<u>were</u> connected, and these processors ②were ③presented ④with 10 million random images ⑤from online videos.</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p4q3',this)">① <span class="en">were</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p4q3',this)">② <span class="en">were</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p4q3',this)">③ <span class="en">presented</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p4q3',this)">④ <span class="en">with</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p4q3',this)">⑤ <span class="en">from</span></div>
+      <div class="explain" id="p4q3-ex">▶ 주어의 핵은 단수 A network이므로 were → was. 정답 ①</div>
+      <button class="reset-btn" onclick="resetQ('p4q3')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p4q4">
+      <span class="q-tag">4. 내용 불일치</span>
+      <div class="q-text">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q4',this)">① 2011년 제프 딘과 앤드루 응이 연구팀을 설립했다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q4',this)">② 신경망은 16,000개 프로세서로 연결되었다.</div>
+      <div class="opt" data-correct="1" onclick="pick('p4q4',this)">③ 공학자들은 각 이미지를 분류하라고 신경망에 구체적으로 지시했다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q4',this)">④ 신경망은 3일 후 얼굴·몸·고양이를 감지했다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q4',this)">⑤ 이 연구는 AI 연구의 새 시대의 시작을 알렸다.</div>
+      <div class="explain" id="p4q4-ex">▶ 공학자들은 구체적 지시를 '하지 않았고' 스스로 찾게 했다. ③은 반대. 정답 ③</div>
+      <button class="reset-btn" onclick="resetQ('p4q4')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p4q5">
+      <span class="q-tag">5. 글의 순서</span>
+      <div class="q-text">주어진 글 다음에 이어질 순서로 가장 적절한 것은?<br><span class="en">The engineers didn&rsquo;t instruct the neural network to come up with specific information or classify the images.</span><br>
+      (A) <span class="en">After it processed the image data for three days, it detected a face, a body, and a cat.</span><br>
+      (B) <span class="en">They waited to find out if the network could find patterns in an unsupervised manner.</span><br>
+      (C) <span class="en">This simple research marked the beginning of a new era of AI research.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p4q5',this)">① (A) - (B) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q5',this)">② (A) - (C) - (B)</div>
+      <div class="opt" data-correct="1" onclick="pick('p4q5',this)">③ (B) - (A) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q5',this)">④ (C) - (A) - (B)</div>
+      <div class="opt" data-correct="0" onclick="pick('p4q5',this)">⑤ (C) - (B) - (A)</div>
+      <div class="explain" id="p4q5-ex">▶ 스스로 찾는지 관찰(B) → 3일 후 결과(A) → 그 의의(C). 정답 ③ (B)-(A)-(C)</div>
+      <button class="reset-btn" onclick="resetQ('p4q5')">↺ 다시풀기</button>
+    </div>
+
+    <div class="shead">서술형</div>
+    <div class="written-q">
+      <div class="q-text">[서술형 1] 빈칸 요약 &mdash; 다음 요약문의 빈칸을 본문에서 찾아 쓰시오.</div>
+      <div class="cond">조건: 본문에 쓰인 단어를 그대로 활용할 것.</div>
+      <p class="q-text" style="font-weight:500"><span class="en">Without human ______(1)______, the neural network found patterns by itself in an ______(2)______ manner and detected a face, a body, and a cat.</span></p>
+      <textarea class="answer-box" placeholder="(1) =          /  (2) =          여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p4w1')">모범답안 보기</button>
+      <div class="model-answer" id="p4w1">▶ (1) intervention &nbsp;/&nbsp; (2) unsupervised</div>
+    </div>
+    <div class="written-q">
+      <div class="q-text">[서술형 2] 이 2011년 신경망 실험이 가지는 의의를 영어로 쓰시오.</div>
+      <div class="cond">조건: 완전한 영어 문장으로, 25단어 내외. 'unsupervised'를 사용할 것.</div>
+      <textarea class="answer-box" placeholder="Write in English"></textarea>
+      <button class="model-btn" onclick="toggleModel('p4w2')">모범답안 보기</button>
+      <div class="model-answer" id="p4w2">▶ It represented a significant advancement in unsupervised image recognition, because the neural network found patterns and classified images by itself without any human intervention.</div>
+    </div>
+  </div>
+
+  </div><!-- /content -->
+</div><!-- /passage-4 -->
+
+<!-- ===================== PASSAGE 5 ===================== -->
+<div class="passage-section" id="passage-5">
+  <div class="tabbar">
+    <button class="tab active" id="tab-5-1" onclick="selectTab(5,1)">전문</button>
+    <button class="tab" id="tab-5-2" onclick="selectTab(5,2)">문장분석</button>
+    <button class="tab" id="tab-5-3" onclick="selectTab(5,3)">핵심단어·표현</button>
+    <button class="tab" id="tab-5-4" onclick="selectTab(5,4)">전문해석</button>
+    <button class="tab" id="tab-5-5" onclick="selectTab(5,5)">주제와 요지</button>
+    <button class="tab" id="tab-5-6" onclick="selectTab(5,6)">배경지식</button>
+    <button class="tab" id="tab-5-7" onclick="selectTab(5,7)">변형문제</button>
+  </div>
+  <div class="content">
+  <div class="ptitle">Lesson 3 · Passage 05</div>
+  <div class="phead">Living with Thinking Machines (결론)</div>
+
+  <!-- TAB 1 -->
+  <div class="tab-panel show" id="panel-5-1">
+    <div class="fulltext">
+      <p>Many experts predict that artificial intelligence will impact every aspect of 21st century life. AI will improve the way we work, play, and communicate. Along with hope and excitement, there are also concerns. Some people argue that AI will take our jobs and eventually control human society. What will happen when we live together with a &ldquo;thinking machine&rdquo; truly depends on us. We must keep asking ourselves what makes us different from AI. We must ensure that artificial intelligence is only used for the betterment of society.</p>
+    </div>
+  </div>
+
+  <!-- TAB 2 문장분석 -->
+  <div class="tab-panel" id="panel-5-2">
+    <div class="sent">
+      <span class="snum">1</span>
+      <div class="ebox">Many experts predict that artificial intelligence will impact every aspect of 21st century life.</div>
+      <div class="slash">Many experts <b>predict</b> / <b>that</b> artificial intelligence will impact / every aspect of 21st century life.</div>
+      <div class="ktr">많은 전문가들이 예측한다 / 인공지능이 영향을 미칠 것이라고 / 21세기 삶의 모든 측면에.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 목적어 that절</span> <span class="ge">&#9654; predict that ...</span> <span class="gp">&#9733; '~라고 예측하다'</span><br>
+        <span class="gi">&#9670; every+단수명사</span> <span class="ge">&#9654; every aspect</span> <span class="gp">&#9733; '모든 ~', 단수 취급</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">2</span>
+      <div class="ebox">AI will improve the way we work, play, and communicate.</div>
+      <div class="slash">AI will improve <b>the way</b> / we work, play, and communicate.</div>
+      <div class="ktr">AI는 방식을 개선할 것이다 / 우리가 일하고, 놀고, 소통하는.</div>
+      <div class="gram">
+        <span class="gi">&#9670; the way (+생략된 관계부사)</span> <span class="ge">&#9654; the way we work</span> <span class="gp">&#9733; the way (how) = how, 둘 중 하나만 사용</span><br>
+        <span class="gi">&#9670; 동사 병렬</span> <span class="ge">&#9654; work, play, and communicate</span> <span class="gp">&#9733; A, B, and C</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">3</span>
+      <div class="ebox">Along with hope and excitement, there are also concerns.</div>
+      <div class="slash"><b>Along with</b> hope and excitement, / <b>there are</b> also concerns.</div>
+      <div class="ktr">희망과 흥분과 더불어, / 우려도 또한 존재한다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; Along with</span> <span class="ge">&#9654; Along with hope</span> <span class="gp">&#9733; '~와 함께/더불어'</span><br>
+        <span class="gi">&#9670; there be 구문</span> <span class="ge">&#9654; there are concerns</span> <span class="gp">&#9733; 뒤 복수명사와 수 일치</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">4</span>
+      <div class="ebox">Some people argue that AI will take our jobs and eventually control human society.</div>
+      <div class="slash">Some people <b>argue that</b> AI will <b>take</b> our jobs / and eventually <b>control</b> human society.</div>
+      <div class="ktr">어떤 사람들은 주장한다 / AI가 우리의 일자리를 빼앗고 / 결국 인간 사회를 통제할 것이라고.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 목적어 that절</span> <span class="ge">&#9654; argue that ...</span> <span class="gp">&#9733; '~라고 주장하다'</span><br>
+        <span class="gi">&#9670; 조동사+동사 병렬</span> <span class="ge">&#9654; will take ... and control</span> <span class="gp">&#9733; will 공유</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">5</span>
+      <div class="ebox">What will happen when we live together with a &ldquo;thinking machine&rdquo; truly depends on us.</div>
+      <div class="slash"><b>What</b> will happen / when we live together with a &ldquo;thinking machine&rdquo; / truly <b>depends on</b> us.</div>
+      <div class="ktr">무슨 일이 일어날지는 / 우리가 '생각하는 기계'와 함께 살아갈 때 / 진정으로 우리에게 달려 있다.</div>
+      <div class="gram">
+        <span class="gi">&#9670; 관계대명사 what(주어절)</span> <span class="ge">&#9654; What will happen ... depends</span> <span class="gp">&#9733; 명사절이 문장의 주어</span><br>
+        <span class="gi">&#9670; depend on</span> <span class="ge">&#9654; depends on us</span> <span class="gp">&#9733; '~에 달려 있다', 단수동사</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">6</span>
+      <div class="ebox">We must keep asking ourselves what makes us different from AI.</div>
+      <div class="slash">We <b>must keep asking</b> ourselves / <b>what</b> makes us different from AI.</div>
+      <div class="ktr">우리는 스스로에게 계속 물어야 한다 / 무엇이 우리를 AI와 다르게 만드는지를.</div>
+      <div class="gram">
+        <span class="gi">&#9670; keep+동명사</span> <span class="ge">&#9654; keep asking</span> <span class="gp">&#9733; '계속 ~하다'</span><br>
+        <span class="gi">&#9670; 간접의문문(주어 what)</span> <span class="ge">&#9654; what makes us different</span> <span class="gp">&#9733; ask의 직접목적어 명사절</span>
+      </div>
+    </div>
+    <div class="sent">
+      <span class="snum">7</span>
+      <div class="ebox">We must ensure that artificial intelligence is only used for the betterment of society.</div>
+      <div class="slash">We <b>must ensure that</b> artificial intelligence / <b>is only used</b> for the betterment of society.</div>
+      <div class="ktr">우리는 반드시 보장해야 한다 / 인공지능이 오직 사회의 개선을 위해서만 사용되도록.</div>
+      <div class="gram">
+        <span class="gi">&#9670; ensure that절</span> <span class="ge">&#9654; ensure that ...</span> <span class="gp">&#9733; '~을 반드시 ~하게 하다'</span><br>
+        <span class="gi">&#9670; 수동태</span> <span class="ge">&#9654; is only used for</span> <span class="gp">&#9733; '오직 ~을 위해 쓰이다'</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3 -->
+  <div class="tab-panel" id="panel-5-3">
+    <div class="word"><span class="w">expert</span><span class="pos">n.</span><span class="mean">전문가</span><span class="deriv">expertise (n.) 전문성</span></div>
+    <div class="word"><span class="w">predict</span><span class="pos">v.</span><span class="mean">예측하다</span><span class="deriv">prediction (n.) 예측</span></div>
+    <div class="word"><span class="w">impact</span><span class="pos">v.</span><span class="mean">영향을 미치다</span><span class="deriv">impactful (adj.) 영향력 있는</span></div>
+    <div class="word"><span class="w">aspect</span><span class="pos">n.</span><span class="mean">측면, 양상</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">improve</span><span class="pos">v.</span><span class="mean">개선하다, 향상시키다</span><span class="deriv">improvement (n.) 개선</span></div>
+    <div class="word"><span class="w">along with</span><span class="pos">표현</span><span class="mean">~와 함께, ~와 더불어</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">excitement</span><span class="pos">n.</span><span class="mean">흥분, 설렘</span><span class="deriv">exciting (adj.) 흥미진진한</span></div>
+    <div class="word"><span class="w">concern</span><span class="pos">n.</span><span class="mean">우려, 걱정</span><span class="deriv">concerned (adj.) 걱정하는</span></div>
+    <div class="word"><span class="w">argue</span><span class="pos">v.</span><span class="mean">주장하다, 논하다</span><span class="deriv">argument (n.) 논거</span></div>
+    <div class="word"><span class="w">eventually</span><span class="pos">adv.</span><span class="mean">결국, 마침내</span><span class="deriv">eventual (adj.) 궁극적인</span></div>
+    <div class="word"><span class="w">depend on</span><span class="pos">표현</span><span class="mean">~에 달려 있다, 의존하다</span><span class="deriv">dependent (adj.) 의존적인</span></div>
+    <div class="word"><span class="w">ensure</span><span class="pos">v.</span><span class="mean">반드시 ~하게 하다, 보장하다</span><span class="deriv">&mdash;</span></div>
+    <div class="word"><span class="w">betterment</span><span class="pos">n.</span><span class="mean">개선, 향상</span><span class="deriv">better (v.) 개선하다</span></div>
+  </div>
+
+  <!-- TAB 4 -->
+  <div class="tab-panel" id="panel-5-4">
+    <div class="trbox">
+      많은 전문가들은 인공지능이 21세기 삶의 모든 측면에 영향을 미칠 것이라고 예측한다. AI는 우리가 일하고, 놀고, 소통하는 방식을 개선할 것이다. 희망과 설렘과 더불어, 우려도 함께 존재한다. 어떤 사람들은 AI가 우리의 일자리를 빼앗고 결국 인간 사회를 통제하게 될 것이라고 주장한다. 우리가 '생각하는 기계'와 함께 살아갈 때 무슨 일이 일어날지는 진정으로 우리 자신에게 달려 있다. 우리는 무엇이 우리를 AI와 다르게 만드는지 끊임없이 스스로에게 물어야 한다. 그리고 인공지능이 오직 사회의 개선을 위해서만 사용되도록 반드시 보장해야 한다.
+    </div>
+  </div>
+
+  <!-- TAB 5 -->
+  <div class="tab-panel" id="panel-5-5">
+    <div class="tcard"><div class="lab">주제 (TOPIC)</div><div class="val">AI와 공존하는 미래에 대한 기대와 우려, 그리고 인간의 책임</div></div>
+    <div class="tcard"><div class="lab">요지 (MAIN IDEA)</div><div class="val">AI는 삶의 모든 측면을 바꿀 것이며 기대와 우려가 공존한다. 그 결과는 우리에게 달려 있으므로, AI가 사회의 발전을 위해서만 쓰이도록 우리가 책임져야 한다.</div></div>
+    <div class="shead">구조 흐름</div>
+    <div class="flow">
+      <div class="step"><b>전망</b> &middot; AI가 삶의 모든 측면에 영향, 일·놀이·소통 개선</div>
+      <div class="step"><b>양면</b> &middot; 희망/설렘과 함께 일자리·통제에 대한 우려도 존재</div>
+      <div class="step"><b>전환</b> &middot; 미래의 결과는 결국 '우리'에게 달려 있음</div>
+      <div class="step"><b>당부</b> &middot; 인간다움을 묻고, AI가 사회의 발전에만 쓰이게 할 책임</div>
+    </div>
+  </div>
+
+  <!-- TAB 6 -->
+  <div class="tab-panel" id="panel-5-6">
+    <div class="bgbox">
+      <h4>생각하는 기계와의 공존</h4>
+      AI 기술이 빠르게 발전하면서 의료·교육·교통 등 삶의 거의 모든 분야가 바뀌고 있다. 이런 변화에는 편리함이라는 기대와 함께, 일자리 감소나 통제 같은 우려도 따른다.
+      <h4>AI 윤리(AI ethics)</h4>
+      AI를 어떻게 '올바르게' 사용할 것인가에 대한 원칙을 다루는 분야다. 공정성, 투명성, 책임성, 인간 통제 같은 가치를 강조한다. 본문의 마지막 문장 'AI가 사회의 개선을 위해서만 쓰이도록 보장해야 한다'가 이 정신을 잘 보여 준다.
+      <h4>일자리 논쟁</h4>
+      AI가 일부 직업을 대체할 것이라는 우려가 있지만, 동시에 새로운 직업과 협업 방식을 만들어 낼 것이라는 전망도 있다. 핵심은 '인간을 대체'하느냐가 아니라 '인간을 어떻게 돕게 하느냐'이다.
+    </div>
+  </div>
+
+  <!-- TAB 7 -->
+  <div class="tab-panel" id="panel-5-7">
+    <p class="hint">선택지를 클릭하면 정답·오답이 표시되고 해설이 나타납니다. ↺ 버튼으로 다시 풀 수 있습니다.</p>
+
+    <div class="quiz-q" id="p5q1">
+      <span class="q-tag">1. 주제 추론</span>
+      <div class="q-text">윗글의 주제로 가장 적절한 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q1',this)">① AI가 일자리를 늘리는 구체적 방법</div>
+      <div class="opt" data-correct="1" onclick="pick('p5q1',this)">② AI와의 공존에 대한 기대·우려와 인간의 책임</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q1',this)">③ 21세기 통신 기술의 발전 단계</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q1',this)">④ 전문가가 되기 위한 학습 전략</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q1',this)">⑤ 인간과 동물의 차이점</div>
+      <div class="explain" id="p5q1-ex">▶ AI의 영향에 대한 기대와 우려를 함께 제시하고, 결국 인간의 책임을 강조한다. 정답 ②</div>
+      <button class="reset-btn" onclick="resetQ('p5q1')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p5q2">
+      <span class="q-tag">2. 빈칸 추론</span>
+      <div class="q-text"><span class="en">What will happen when we live together with a &ldquo;thinking machine&rdquo; truly ______ us.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p5q2',this)">① <span class="en">ignores</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p5q2',this)">② <span class="en">replaces</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p5q2',this)">③ <span class="en">depends on</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p5q2',this)">④ <span class="en">controls</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p5q2',this)">⑤ <span class="en">forgets</span></div>
+      <div class="explain" id="p5q2-ex">▶ 미래의 결과는 '우리에게 달려 있다'는 흐름이므로 depends on. 정답 ③</div>
+      <button class="reset-btn" onclick="resetQ('p5q2')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p5q3">
+      <span class="q-tag">3. 어법 오류</span>
+      <div class="q-text">밑줄 친 부분 중 어법상 <b>틀린</b> 것은?<br><span class="en">We must keep ①<u>to ask</u> ourselves ②what makes us ③different from AI, and ④ensure that AI ⑤is used for the betterment of society.</span></div>
+      <div class="opt" data-correct="1" onclick="pick('p5q3',this)">① <span class="en">to ask</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p5q3',this)">② <span class="en">what</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p5q3',this)">③ <span class="en">different</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p5q3',this)">④ <span class="en">ensure</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p5q3',this)">⑤ <span class="en">is used</span></div>
+      <div class="explain" id="p5q3-ex">▶ keep은 동명사를 목적어로 취하므로 to ask → asking. 정답 ①</div>
+      <button class="reset-btn" onclick="resetQ('p5q3')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p5q4">
+      <span class="q-tag">4. 내용 불일치</span>
+      <div class="q-text">윗글의 내용과 일치하지 <b>않는</b> 것은?</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q4',this)">① 전문가들은 AI가 삶의 모든 측면에 영향을 줄 것으로 본다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q4',this)">② AI에 대해 희망뿐 아니라 우려도 존재한다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q4',this)">③ 일부는 AI가 일자리를 빼앗을 것이라 주장한다.</div>
+      <div class="opt" data-correct="1" onclick="pick('p5q4',this)">④ 글쓴이는 AI의 미래가 전적으로 기술 발전에 달려 있다고 본다.</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q4',this)">⑤ 글쓴이는 AI가 사회 개선을 위해서만 쓰여야 한다고 본다.</div>
+      <div class="explain" id="p5q4-ex">▶ 본문은 미래가 '우리(인간)에게 달려 있다'고 했다. 기술 발전이 아니다. 정답 ④</div>
+      <button class="reset-btn" onclick="resetQ('p5q4')">↺ 다시풀기</button>
+    </div>
+
+    <div class="quiz-q" id="p5q5">
+      <span class="q-tag">5. 글의 순서</span>
+      <div class="q-text">주어진 글 다음에 이어질 순서로 가장 적절한 것은?<br><span class="en">Along with hope and excitement, there are also concerns.</span><br>
+      (A) <span class="en">What will happen truly depends on us.</span><br>
+      (B) <span class="en">Some people argue that AI will take our jobs and eventually control human society.</span><br>
+      (C) <span class="en">We must ensure that AI is only used for the betterment of society.</span></div>
+      <div class="opt" data-correct="0" onclick="pick('p5q5',this)">① (A) - (B) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q5',this)">② (A) - (C) - (B)</div>
+      <div class="opt" data-correct="1" onclick="pick('p5q5',this)">③ (B) - (A) - (C)</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q5',this)">④ (C) - (A) - (B)</div>
+      <div class="opt" data-correct="0" onclick="pick('p5q5',this)">⑤ (C) - (B) - (A)</div>
+      <div class="explain" id="p5q5-ex">▶ 우려의 구체적 내용(B) → 결국 우리에게 달림(A) → 그래서 우리의 책임(C). 정답 ③ (B)-(A)-(C)</div>
+      <button class="reset-btn" onclick="resetQ('p5q5')">↺ 다시풀기</button>
+    </div>
+
+    <div class="shead">서술형</div>
+    <div class="written-q">
+      <div class="q-text">[서술형 1] 빈칸 요약 &mdash; 다음 요약문의 빈칸을 본문에서 찾아 쓰시오.</div>
+      <div class="cond">조건: 본문에 쓰인 단어를 그대로 활용할 것.</div>
+      <p class="q-text" style="font-weight:500"><span class="en">AI brings both hope and ______(1)______, but the future depends on us, so we must ______(2)______ that AI is used for the betterment of society.</span></p>
+      <textarea class="answer-box" placeholder="(1) =          /  (2) =          여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p5w1')">모범답안 보기</button>
+      <div class="model-answer" id="p5w1">▶ (1) concerns &nbsp;/&nbsp; (2) ensure</div>
+    </div>
+    <div class="written-q">
+      <div class="q-text">[서술형 2] 글쓴이가 'AI와의 공존'에서 인간에게 요구하는 두 가지 태도를 우리말로 쓰시오.</div>
+      <div class="cond">조건: 본문 마지막 두 문장을 근거로, 두 가지를 모두 쓸 것.</div>
+      <textarea class="answer-box" placeholder="여기에 답을 작성하세요"></textarea>
+      <button class="model-btn" onclick="toggleModel('p5w2')">모범답안 보기</button>
+      <div class="model-answer" id="p5w2">▶ 첫째, 무엇이 우리를 AI와 다르게(인간답게) 만드는지 끊임없이 스스로에게 물어야 한다. 둘째, AI가 오직 사회의 개선을 위해서만 사용되도록 반드시 보장해야 한다.</div>
+    </div>
+  </div>
+
+  </div><!-- /content -->
+</div><!-- /passage-5 -->
+
+</div><!-- /main -->
+</body>
+</html>
